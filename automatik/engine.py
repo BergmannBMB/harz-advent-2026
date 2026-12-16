@@ -82,7 +82,6 @@ def tageswetter(roh: dict) -> dict:
             fr = [i for i, t in enumerate(hz["time"]) if t.startswith(tag) and 7 <= int(t[11:13]) <= 16]
             if not idx:
                 continue
-            di = dl["time"].index(tag)
             g = lambda k: [hz[k][i] for i in idx if hz[k][i] is not None]
             glaette = any((hz["temperature_2m"][i] is not None and hz["temperature_2m"][i] <= 1.0 and
                            (hz["precipitation"][i] or 0) > 0.1) or hz["weather_code"][i] in EISCODES for i in fr)
@@ -95,10 +94,10 @@ def tageswetter(roh: dict) -> dict:
             else:             # tagsüber Niederschlag: kräftigste Stunde
                 code_tag = max(codes)
             res[tag][ort] = dict(
-                code=code_tag, code_ganztag=dl["weather_code"][di], tmax=dl["temperature_2m_max"][di], tmin=dl["temperature_2m_min"][di],
-                gefuehlt_max=dl["apparent_temperature_max"][di], gefuehlt_min=dl["apparent_temperature_min"][di],
-                regen_prob=max(g("precipitation_probability") or [0]), regen_mm=dl["precipitation_sum"][di],
-                regen_mm_tag=round(sum(g("precipitation")), 1),
+                code=code_tag, tmax=max(g("temperature_2m")), tmin=min(g("temperature_2m")),
+                gefuehlt_max=max(g("apparent_temperature")), gefuehlt_min=min(g("apparent_temperature")),
+                regen_prob=max(g("precipitation_probability") or [0]),
+                regen_mm=round(mm_tag, 1),
                 wind=round(max(g("wind_speed_10m") or [0])), boeen=round(max(g("wind_gusts_10m") or [0])),
                 wolken_tief=round(sum(g("cloud_cover_low")) / max(len(g("cloud_cover_low")), 1)),
                 glaette=glaette, eis=eis)
@@ -236,7 +235,7 @@ def lauf(jetzt: dt.datetime, wetter: dict, status: dict, vorher: dict | None) ->
     return dict(stand=jetzt.isoformat(timespec="minutes"), planung_ab=start, tage=tage,
                 plan_roh={t: plan.get(t) for t in TAGE[1:7]}, nicht_eingeplant=offen, status=status,
                 regeln=dict(gipfel_boeen=GRENZE_GIPFEL, wandern_boeen=GRENZE_WANDERN, regen=GRENZE_REGEN),
-                quelle="Open-Meteo (Tal Wernigerode 240 m, Schierke 600 m, Brocken 1141 m), Tageszeit 09–16 Uhr")
+                quelle="Open-Meteo (Tal Wernigerode 240 m, Schierke 600 m, Brocken 1141 m) · alle Wetterwerte für die Tageszeit 9–16 Uhr")
 
 def haken_lesen(ordner: str) -> dict:
     st = {}

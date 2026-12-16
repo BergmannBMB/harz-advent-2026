@@ -422,7 +422,7 @@ footer p{margin:4px 0}
     return '<div class="wx-chip'+(warn?' warn':'')+'">'+svg(wIcon(w.code))+'<div><b>'+label+'</b> '+esc(wText(w.code))+
       '<br>'+svg('thermo')+n(w.tmin)+'…'+n(w.tmax)+' °C <span class="gf">gefühlt '+n(w.gefuehlt_min)+'…'+n(w.gefuehlt_max)+' °C</span>'+
       '<br>'+svg('wind')+'Wind '+n(w.wind)+' · Böen '+n(w.boeen)+' km/h'+
-      '<br>'+svg('rain1')+'Regen '+n(w.regen_prob)+' % · '+mm(w.regen_mm_tag)+' mm (9–16 Uhr) · '+mm(w.regen_mm)+' mm ganzer Tag'+(w.glaette?'<br><b>⚠ Glätte möglich</b>':'')+'</div></div>';}
+      '<br>'+svg('rain1')+'Regen '+n(w.regen_prob)+' % · '+mm(w.regen_mm)+' mm'+(w.glaette?'<br><b>⚠ Glätte möglich</b>':'')+'</div></div>';}
   function mm(x){return x==null?'–':(Math.round(x*10)/10).toLocaleString('de-DE');}
   function wetterBlock(t){var w=t.wetter||{};var h='';
     h+=chip('Tal',w.tal,50);
