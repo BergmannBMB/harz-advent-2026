@@ -185,6 +185,9 @@ footer p{margin:4px 0}
 .spot.is-done h3::after{content:"erledigt";margin-left:10px;font:700 11px system-ui;letter-spacing:.1em;text-transform:uppercase;color:#2f6b4f;background:#dcebe1;padding:3px 8px;border-radius:999px}
 .spot.is-skip h3::after{content:"fällt aus";margin-left:10px;font:700 11px system-ui;letter-spacing:.1em;text-transform:uppercase;color:#9a5038;background:#f6d9cc;padding:3px 8px;border-radius:999px}
 @media(max-width:700px){.wx-row{grid-template-columns:1fr}.haken .hk{flex:1;justify-content:center}}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--forest);color:#f8eed9;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:650;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.tip.sync{background:#e3ead9;border-left-color:var(--pine)}
 </style>
 </head>
 <body>
@@ -452,7 +455,15 @@ footer p{margin:4px 0}
       if(sec==='d18'||sec==='d20'){s+=lz?'<p class="live-badge">'+svg('sparkle')+'Lichterzauber: <b>'+esc(lz.name)+'</b>, ab 17 Uhr</p>':'';}
       el.innerHTML=s+wetterBlock(t);});
   }
-  fetch('lage.json?ts='+Date.now()).then(function(r){return r.ok?r.json():null;}).then(function(j){LAGE=j;render();}).catch(function(){});
+  var lastStand=null,pending=0;
+  function loadLage(){return fetch('lage.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+    if(!j)return;var neu=(lastStand&&j.stand!==lastStand);lastStand=j.stand;LAGE=j;render();
+    if(neu){pending=0;toast('Plan neu berechnet ('+new Date(j.stand).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr)');}
+    else if(pending&&Date.now()-pending<6*60e3){var b=document.getElementById('lage-box');if(b&&!b.querySelector('.sync'))b.insertAdjacentHTML('afterbegin','<p class="tip sync">'+svg('clock')+'<span>Neuplanung läuft – die Seite aktualisiert sich gleich von selbst.</span></p>');}
+  }).catch(function(){});}
+  function toast(t){var el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';document.body.appendChild(el);}
+    el.textContent=t;el.className='show';clearTimeout(el._t);el._t=setTimeout(function(){el.className='';},4000);}
+  loadLage();
   // Haken
   var state={};
   function paint(){document.querySelectorAll('.haken').forEach(function(h){var id=h.getAttribute('data-item');
@@ -464,8 +475,13 @@ footer p{margin:4px 0}
   document.addEventListener('click',function(e){var b=e.target.closest('.hk');if(!b)return;var h=b.closest('.haken'),id=h.getAttribute('data-item');
     var art=b.classList.contains('done')?'done':'skip',other=art==='done'?'skip':'done';
     var p;if(state[id]===art){delete state[id];p=req('DELETE',id+'.'+art);}else{state[id]=art;p=Promise.all([req('PUT',id+'.'+art),req('DELETE',id+'.'+other)]);}
-    paint();p.then(function(){setTimeout(load,400);}).catch(function(){alert('Haken konnte nicht gespeichert werden – bitte später erneut.');load();});});
+    paint();pending=Date.now();toast('Gespeichert – Neuplanung in ca. 1–2 Minuten');p.then(function(){setTimeout(load,400);}).catch(function(){alert('Haken konnte nicht gespeichert werden – bitte später erneut.');load();});});
   load();
+  setInterval(function(){if(document.visibilityState!=='visible')return;load();
+    if(pending&&Date.now()-pending<6*60e3)loadLage();},20000);
+  setInterval(function(){if(document.visibilityState==='visible')loadLage();},180000);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){load();loadLage();}});
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 })();
 </script>
 </body>
