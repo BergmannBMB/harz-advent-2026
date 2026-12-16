@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Harz im Advent – dynamische Tagesplanung (Marc, 16.12.2026).
 
-Läuft 06:30 und 18:00 (Europe/Berlin) auf dem Hetzner-Server:
+Läuft 06:00 und 17:00 (Europe/Berlin) sowie nach jedem Haken auf dem Hetzner-Server:
   1. Wetter von Open-Meteo (Tal Wernigerode, Schierke, Brocken-Gipfel)
   2. Haken lesen (erledigt / fällt aus) aus dem nginx-WebDAV-Ordner
   3. Programmblöcke nach festen Regeln neu auf die Tage verteilen

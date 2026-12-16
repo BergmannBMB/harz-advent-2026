@@ -1,0 +1,16 @@
+{
+  "name": "Harzreise",
+  "short_name": "Harzreise",
+  "description": "Harz im Advent 17.–24.12.2026 – Tagesplan nach Wetter, Haken, Routen",
+  "lang": "de",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#173d33",
+  "theme_color": "#173d33",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

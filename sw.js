@@ -1,5 +1,5 @@
 // Harz im Advent – Offline-Speicher: immer zuerst Netz, bei Funkloch letzter Stand aus dem Speicher.
-const C = 'harz-v1';
+const C = 'harz-v2';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {

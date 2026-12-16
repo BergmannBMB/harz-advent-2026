@@ -6,7 +6,14 @@
 <meta name="theme-color" content="#173d33">
 <meta name="robots" content="noindex,nofollow">
 <title>Harz im Advent · Marc &amp; Tamara</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 20 14h-4l4 7H4l4-7H4Z' fill='%23173d33'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Harzreise">
+<meta name="application-name" content="Harzreise">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>:root{--paper:#f4efe3;--card:#fbf8f0;--sand:#e8e4d4;--ink:#263c35;--forest:#173d33;--pine:#31584b;--moss:#235d4c;--rust:#9a5038;--rust2:#a35b3e;--line:#c7bca4;--gold:#e4c18b;--r:14px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
@@ -188,6 +195,15 @@ footer p{margin:4px 0}
 #toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--forest);color:#f8eed9;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:650;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%)}
 .tip.sync{background:#e3ead9;border-left-color:var(--pine)}
+#install{display:flex;align-items:center;gap:12px;max-width:1080px;margin:14px auto 0;width:calc(100% - 28px);background:#fffaf0;border:1px solid var(--line,#ddd3bf);border-left:5px solid var(--gold,#c79a3c);border-radius:16px;padding:12px 14px;box-shadow:0 6px 18px rgba(23,61,51,.08)}
+#install[hidden]{display:none}
+#install img{border-radius:13px;flex:none}
+#install div{flex:1;display:flex;flex-direction:column;gap:2px;font-size:14.5px;line-height:1.4}
+#install b{color:var(--forest)}
+#install .btn{flex:none}
+#install-x{flex:none;background:none;border:0;font-size:22px;line-height:1;color:#7a7466;cursor:pointer;padding:4px 6px}
+#install.pulse{animation:hp 1.2s ease 2}
+@keyframes hp{50%{box-shadow:0 0 0 6px rgba(199,154,60,.35)}}
 </style>
 </head>
 <body>
@@ -209,8 +225,9 @@ footer p{margin:4px 0}
 <nav aria-label="Tagesnavigation" id="nav"><a href="#lage"><b>Lage</b></a><a href="#d17"><b>Do</b> 17.12.</a><a href="#d18"><b>Fr</b> 18.12.</a><a href="#d19"><b>Sa</b> 19.12.</a><a href="#d20"><b>So</b> 20.12.</a><a href="#d21"><b>Mo</b> 21.12.</a><a href="#d22"><b>Di</b> 22.12.</a><a href="#d23"><b>Mi</b> 23.12.</a><a href="#d24"><b>Do</b> 24.12.</a><a href="#reserve">Reserve</a><a href="#einkaufen">Einkaufen</a><a href="#budget">Budget</a></nav>
 <main>
 
+<aside id="install" hidden><img src="icon-192.png" alt="" width="56" height="56"><div><b>Harzreise als App</b><span id="install-text">Einmal auf den Home-Bildschirm legen – dann öffnet sich der Reiseführer wie eine App.</span></div><button type="button" id="install-btn" class="btn primary" hidden>Installieren</button><button type="button" id="install-x" aria-label="Hinweis schließen">×</button></aside>
 <section id="lage">
- <div class="eyebrow"><svg class="i" aria-hidden="true"><use href="#i-cloudsun"/></svg> Aktuelle Lage · automatisch 06:30 und 18:00 Uhr</div>
+ <div class="eyebrow"><svg class="i" aria-hidden="true"><use href="#i-cloudsun"/></svg> Aktuelle Lage · automatisch 6:00 und 17:00 Uhr · nach jedem Haken</div>
  <h2>Plan nach Wetterlage</h2>
  <div id="lage-box"><p class="note">Aktuelle Lage wird geladen …</p></div>
  <p class="note">Haken „Erledigt“ / „Fällt aus“ an jedem Programmpunkt setzen – der nächste Lauf plant danach neu. Regeln: Brocken-Gipfel nur bei Böen unter 60 km/h und ohne Eisregen, Wanderungen nur bei Böen unter 50 km/h und ohne Glätte, ab 60 % Regen Innenprogramm vorziehen. Lichterzauber (Fr–So, 18.–20.12.) immer mit einem Schierke-Tag kombiniert. Schloss (Mo) und Therme (Di) bleiben fest.</p>
@@ -485,6 +502,22 @@ footer p{margin:4px 0}
   setInterval(function(){if(document.visibilityState==='visible')loadLage();},180000);
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){load();loadLage();}});
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+
+/* App-Installation „Harzreise“ */
+(function(){
+  var box=document.getElementById('install'); if(!box)return;
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(standalone||localStorage.getItem('harz-install-zu'))return;
+  var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document);
+  var txt=document.getElementById('install-text'), btn=document.getElementById('install-btn'), ev=null;
+  if(ios){txt.innerHTML=/CriOS|FxiOS|EdgiOS/.test(ua)?'Im iPhone bitte in <b>Safari</b> öffnen, dann unten auf <b>Teilen</b> <span aria-hidden="true">⬆︎</span> und <b>„Zum Home-Bildschirm“</b> tippen.':'Unten auf <b>Teilen</b> <span aria-hidden="true">⬆︎</span> tippen, dann <b>„Zum Home-Bildschirm“</b> → <b>Hinzufügen</b>. Fertig ist die App „Harzreise“.';box.hidden=false;}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;btn.hidden=false;txt.textContent='Ein Tipp auf „Installieren“ – dann liegt „Harzreise“ als App auf dem Home-Bildschirm.';box.hidden=false;});
+  if(!ios&&/Android/.test(ua))setTimeout(function(){if(!ev){txt.innerHTML='Oben rechts im Browser-Menü <b>⋮</b> auf <b>„Zum Startbildschirm hinzufügen“</b> bzw. <b>„App installieren“</b> tippen.';box.hidden=false;}},2500);
+  btn.addEventListener('click',function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){box.hidden=true;});});
+  document.getElementById('install-x').addEventListener('click',function(){box.hidden=true;localStorage.setItem('harz-install-zu','1');});
+  window.addEventListener('appinstalled',function(){box.hidden=true;});
+  if(/[?&]installieren/.test(location.search)){localStorage.removeItem('harz-install-zu');box.classList.add('pulse');}
 })();
 </script>
 </body>
