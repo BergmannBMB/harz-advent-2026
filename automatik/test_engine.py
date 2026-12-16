@@ -55,4 +55,20 @@ assert p['22'][0] == 'schierke_wandern', p; lz=[k for k,v in p.items() if v[1]];
 # 12 Jeder Tag trägt ein Etikett mit Regel
 r = E.lauf(J('2026-12-16T20:00'), wetter(), {}, None)
 assert all(t.get('etikett') and t.get('regel') for t in r['tage'] if t.get('block')), r['tage']; assert len(r['etiketten']) == len(E.BLOECKE); ok += 1
-print('Tests grün:', ok, 'von 12')
+# 13 DWD-Sturmwarnung am Tag -> kein Brocken, obwohl Wind-/Sichtwerte gut aussehen
+def WD(boeen=40, wind=25, fern=4, sonne=120, warn=None, regen=10):
+    w = W(gip=boeen); g = w['gipfel']; g.update(wind=wind, fernsicht_h=fern, sonne_min=sonne, nebel_h=0 if fern else 6, quelle='DWD')
+    w['warnungen'] = warn or []; return w
+r = E.lauf(J('2026-12-16T20:00'), {t: (WD(fern=6, sonne=300, warn=['STURMBÖEN']) if t == '2026-12-20' else WD(boeen=50, wind=33, fern=1, sonne=30)) for t in E.TAGE}, {}, None); p = plan(r)
+assert p['20'][0] != 'brocken', p; ok += 1; print('Sturmwarnung 20.:', p)
+# 14 Mittelwind 55 km/h (Böen nur 70) -> rot, Brocken auf ruhigeren Tag
+r = E.lauf(J('2026-12-16T20:00'), {t: (WD(boeen=45, wind=30, fern=0, sonne=0) if t == '2026-12-22' else WD(boeen=70, wind=55, fern=3, sonne=200)) for t in E.TAGE}, {}, None); p = plan(r)
+assert p['22'][0] == 'brocken', p; b = [t for t in r['tage'] if t['datum'] == '2026-12-20'][0]['brocken']; assert b['ampel'] == 'rot', b; ok += 1
+# 15 Ampel grün nur bei wenig Wind UND Fernsicht/Sonne; Wochen-Ampel für jeden Programmtag
+r = E.lauf(J('2026-12-16T20:00'), {t: (WD(boeen=40, wind=25, fern=4, sonne=180) if t == '2026-12-21' else WD(boeen=60, wind=40, fern=0, sonne=0)) for t in E.TAGE}, {}, None); p = plan(r)
+amp = {t['datum'][-2:]: t['brocken']['ampel'] for t in r['tage'] if t.get('brocken')}
+assert amp['21'] == 'gruen' and amp['18'] == 'gelb' and len(amp) == 6 and p['21'][0] == 'brocken', (amp, p); ok += 1
+# 16 Alle Tage rot -> Brocken bleibt eingeplant (am wenigsten stürmischen Tag), klarer Hinweis
+r = E.lauf(J('2026-12-16T20:00'), {t: WD(boeen=(80 if t != '2026-12-23' else 76), wind=55) for t in E.TAGE}, {}, None); p = plan(r)
+assert 'brocken' in [v[0] for v in p.values()] and r.get('brocken_hinweis'), (p, r.get('brocken_hinweis')); ok += 1
+print('Tests grün:', ok, 'von 16')

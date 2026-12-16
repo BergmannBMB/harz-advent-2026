@@ -218,6 +218,15 @@ details.regeln ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10p
 details.regeln li{font-size:14px;line-height:1.45}
 details.regeln li .ld-tag{margin-right:6px}
 .ld-stars{color:#c79a3c;font-size:14px;letter-spacing:1px;margin-left:4px}
+
+.bampel{background:var(--card,#fffaf2);border:1px solid rgba(0,0,0,.08);border-radius:14px;padding:.8rem .9rem;margin:0 0 1rem}
+.bampel-h{margin:0 0 .5rem;display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}.bampel-h small{opacity:.7;font-size:.78rem}
+.bampel table{width:100%;border-collapse:collapse;font-size:.88rem}.bampel th{text-align:left;font-weight:600;opacity:.7;font-size:.75rem;padding:.2rem .3rem}
+.bampel td{padding:.3rem .3rem;border-top:1px solid rgba(0,0,0,.06);white-space:nowrap}.bampel tr.sel td{font-weight:700;background:rgba(46,90,60,.08)}
+.bampel tr.wrow td{color:#9a3412;font-size:.8rem;white-space:normal;border-top:0;padding-top:0}.bampel tr.wrow .i{width:14px;height:14px;vertical-align:-2px;margin-right:.25rem}
+.dot{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;vertical-align:-1px;background:#bbb}.dot.gruen{background:#2f9e44}.dot.gelb{background:#f2b705}.dot.rot{background:#d9480f}
+.bampel-f{font-size:.75rem;opacity:.8;margin:.5rem 0 0;line-height:1.5}
+.ld-note.dwd{color:#9a3412;font-weight:600}
 </style>
 </head>
 <body>
@@ -244,7 +253,7 @@ details.regeln li .ld-tag{margin-right:6px}
  <div class="eyebrow"><svg class="i" aria-hidden="true"><use href="#i-cloudsun"/></svg> Aktuelle Lage · automatisch 6:00 und 17:00 Uhr · nach jedem Haken</div>
  <h2>Plan nach Wetterlage</h2>
  <div id="lage-box"><p class="note">Aktuelle Lage wird geladen …</p></div>
- <p class="note">Haken „Erledigt“ / „Fällt aus“ an jedem Programmpunkt setzen – rund eine Minute später plant die Automatik neu. Jeder Programmpunkt hat ein Wetter-Etikett: die Therme kommt auf den schlechtesten Tag, Höhle und Kloster auf den zweitschlechtesten, der Brocken auf den Tag mit der besten Gipfelsicht (Böen unter 60 km/h, kein Eisregen, wenig tiefe Wolken), die Wanderung auf das beste Draußen-Wetter (Böen unter 50 km/h, keine Glätte). Lichterzauber nur Fr–So (18.–20.12.), immer mit einem Schierke-Tag. Die Sterne zeigen, wie gut Programm und Tageswetter zusammenpassen. Details unten in „So plant die Automatik“.</p>
+ <p class="note">Haken „Erledigt“ / „Fällt aus“ an jedem Programmpunkt setzen – rund eine Minute später plant die Automatik neu. Jeder Programmpunkt hat ein Wetter-Etikett: die Therme kommt auf den schlechtesten Tag, Höhle und Kloster auf den zweitschlechtesten, der Brocken auf den Tag mit der besten Brocken-Ampel (Werte der DWD-Wetterstation auf dem Gipfel plus amtliche DWD-Warnungen: kein Sturm, Mittelwind unter 50 und Böen unter 75 km/h, möglichst Fernsicht), die Wanderung auf das beste Draußen-Wetter (Böen unter 50 km/h, keine Glätte). Lichterzauber nur Fr–So (18.–20.12.), immer mit einem Schierke-Tag. Die Sterne zeigen, wie gut Programm und Tageswetter zusammenpassen. Details unten in „So plant die Automatik“.</p>
 </section>
 <section id="overview">
  <div class="eyebrow"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg> 17.–24. Dezember 2026 · 6 Kerntage · agile Planung · Update 14.12.2026</div>
@@ -453,12 +462,13 @@ details.regeln li .ld-tag{margin-right:6px}
     return '<div class="wx-chip'+(warn?' warn':'')+'">'+svg(wIcon(w.code))+'<div>'+(label?'<b>'+label+'</b> ':'')+esc(wText(w.code))+
       '<br>'+svg('thermo')+n(w.tmin)+'…'+n(w.tmax)+' °C <span class="gf">gefühlt '+n(w.gefuehlt_min)+'…'+n(w.gefuehlt_max)+' °C</span>'+
       '<br>'+svg('wind')+'Wind '+n(w.wind)+' · Böen '+n(w.boeen)+' km/h'+
-      '<br>'+svg('rain1')+'Regen '+n(w.regen_prob)+' % · '+mm(w.regen_mm)+' mm'+(w.glaette?'<br><b>⚠ Glätte möglich</b>':'')+'</div></div>';}
+      '<br>'+svg('rain1')+'Regen '+n(w.regen_prob)+' % · '+mm(w.regen_mm)+' mm'+
+      (w.fernsicht_h!=null&&label==='Brockengipfel'?'<br>'+svg('mountain')+'Fernsicht '+w.fernsicht_h+' h · Sonne '+mm((w.sonne_min||0)/60)+' h':'')+(w.glaette?'<br><b>⚠ Glätte möglich</b>':'')+'</div></div>';}
   function mm(x){return x==null?'–':(Math.round(x*10)/10).toLocaleString('de-DE');}
   function wetterBlock(t){var w=t.wetter||{};var h='';
     h+=chip('',w.tal,50);
     if(/brocken|schierke/.test(t.block||'')||t.lichterzauber) h+=chip('Schierke',w.schierke,50);
-    if(t.block==='brocken') h+=chip('Brockengipfel',w.gipfel,60);
+    if(t.block==='brocken') h+=chip('Brockengipfel',w.gipfel,55);
     return '<div class="wx-row">'+h+'</div>';}
   var LAGE=null;
   function render(){
@@ -470,6 +480,13 @@ details.regeln li .ld-tag{margin-right:6px}
     var _d=new Date(),heute=_d.getFullYear()+'-'+String(_d.getMonth()+1).padStart(2,'0')+'-'+String(_d.getDate()).padStart(2,'0');
     if(alt>14&&heute>='2026-12-17'&&heute<='2026-12-24')h+='<p class="tip warn">'+svg('alert')+'<span>Automatik-Stand ist älter als 14 Stunden – Wetter bitte selbst prüfen.</span></p>';
     if(LAGE.nicht_eingeplant&&LAGE.nicht_eingeplant.length)h+='<p class="tip">'+svg('info')+'<span><b>Derzeit ohne Termin:</b> '+esc(LAGE.nicht_eingeplant.join(', '))+'</span></p>';
+    if(LAGE.brocken_hinweis)h+='<p class="tip warn">'+svg('alert')+'<span><b>Brocken:</b> '+esc(LAGE.brocken_hinweis)+'</span></p>';
+    var bw=LAGE.tage.filter(function(t){return t.brocken&&!t.vergangen;});
+    if(bw.length){var AN={gruen:'grün',gelb:'gelb',rot:'rot',grau:'–'};
+      h+='<div class="bampel"><p class="bampel-h">'+svg('mountain')+'<b>Brocken-Ampel der Woche</b> <small>Gipfel 9–16 Uhr · DWD-Station Brocken</small></p><table><thead><tr><th>Tag</th><th></th><th>Wind / Böen</th><th>Fernsicht</th><th>Sonne</th></tr></thead><tbody>'+
+        bw.map(function(t){var b=t.brocken;return '<tr class="'+(t.block==='brocken'?'sel':'')+'" title="'+esc(b.text)+'"><td>'+esc(t.name)+(t.block==='brocken'?' ◀':'')+'</td><td><span class="dot '+b.ampel+'" aria-label="'+AN[b.ampel]+'"></span></td><td>'+n(b.wind)+' / '+n(b.boeen)+' km/h</td><td>'+(b.fernsicht_h==null?'–':b.fernsicht_h+' h')+'</td><td>'+(b.sonne_h==null?'–':mm(b.sonne_h)+' h')+'</td></tr>'+
+          ((b.warnungen||[]).length?'<tr class="wrow"><td colspan="5">'+svg('alert')+'DWD-Warnung: '+esc(b.warnungen.join(', '))+'</td></tr>':'');}).join('')+
+        '</tbody></table><p class="bampel-f"><span class="dot rot"></span> Sturmwarnung, Böen ab 75 oder Mittelwind ab 50 km/h · <span class="dot gelb"></span> machbar, windig oder in Wolken · <span class="dot gruen"></span> Böen unter 55, Mittelwind unter 35 km/h und Fernsicht. ◀ = eingeplant.</p></div>';}
     h+='<div class="lage-list">';
     LAGE.tage.forEach(function(t){
       var cls='lage-day'+(t.vergangen?' past':'')+(t.verschoben?' moved':'')+(t.datum===heute?' today-day':'');
@@ -478,6 +495,7 @@ details.regeln li .ld-tag{margin-right:6px}
         (t.vergangen?'<span class="badge-p">vorbei</span>':'')+'</div>'+
         (t.etikett?'<span class="ld-tag" title="'+esc(t.regel||'')+'">'+svg(t.symbol||'info')+esc(t.etikett)+'</span>'+(t.sterne&&!t.vergangen?' <span class="ld-stars" title="Passung zum Wetter des Tages">'+'★★★★★'.slice(0,t.sterne)+'☆☆☆☆☆'.slice(0,5-t.sterne)+'</span>':''):'')+
         '<a class="ld-title" href="#'+esc(t.section)+'">'+esc(t.titel)+(t.lichterzauber?' <span class="lz">'+svg('sparkle')+' + Lichterzauber ab 17 Uhr</span>':'')+'</a>'+
+        ((t.wetter&&t.wetter.warnungen&&t.wetter.warnungen.length&&!t.vergangen)?'<p class="ld-note dwd">'+svg('alert')+'Amtliche DWD-Warnung: '+esc(t.wetter.warnungen.join(', '))+'</p>':'')+
         wetterBlock(t)+
         (t.warum&&!t.vergangen&&!t.grund?'<p class="ld-note why">'+svg('check')+esc(t.warum)+'</p>':'')+
         (t.grund?'<p class="ld-note">'+svg('info')+esc(t.grund)+'</p>':'')+
