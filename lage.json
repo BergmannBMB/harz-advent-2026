@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T20:16+01:00",
+ "stand": "2026-12-16T20:20+01:00",
  "planung_ab": "2026-12-17",
  "tage": [
   {
@@ -166,7 +166,7 @@
    ],
    "verschoben": true,
    "urspruenglich": "Mi 23.12.",
-   "grund": "Platz getauscht mit „Winterwanderung Elend–Schierke“ – so passt das Wetter insgesamt besser",
+   "grund": "Vorgezogen auf den Schlechtwettertag: Schlechtwettertag – Innenprogramm passt",
    "reserve_tipp": "Schlechtwetter-Alternativen: Luftfahrtmuseum Wernigerode, Zinnfigurenmuseum Goslar, Meiers Wunder in Holz (Altenau)"
   },
   {
@@ -224,7 +224,6 @@
    "verschoben": false,
    "urspruenglich": "So 20.12.",
    "grund": null,
-   "lichterzauber": true,
    "reserve_tipp": "Gutes Draußen-Wetter – Reserve: Ilsetal Ilsenburg, Sandsteinhöhlen Blankenburg, Panoramaweg Schierke"
   },
   {
@@ -459,7 +458,9 @@
   "2026-12-23": "schierke_wandern"
  },
  "nicht_eingeplant": [],
- "status": {},
+ "status": {
+  "lichterzauber": "done"
+ },
  "regeln": {
   "gipfel_boeen": 60,
   "wandern_boeen": 50,
