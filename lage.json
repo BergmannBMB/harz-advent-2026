@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T23:08+01:00",
+ "stand": "2026-12-16T23:09+01:00",
  "planung_ab": "2026-12-17",
  "tage": [
   {
@@ -546,11 +546,11 @@
    ],
    "verschoben": true,
    "urspruenglich": "So 20.12.",
-   "grund": "Verlegt vom So 20.12. (Sicht-Tag): Beste Brocken-Ampel der Woche (gelb): Gipfel Mittelwind 35, Böen 46 km/h, Fernsicht 0 h, Sonne 1.2 h",
-   "etikett": "Sicht-Tag",
+   "grund": "Verlegt vom So 20.12. (Brocken-Ampel): Beste Brocken-Ampel der Woche (gelb): Gipfel Mittelwind 35, Böen 46 km/h, Fernsicht 0 h, Sonne 1,2 h",
+   "etikett": "Brocken-Ampel",
    "symbol": "mountain",
    "regel": "Wichtigster Punkt, wird nie gestrichen: Tag mit der besten Brocken-Ampel (DWD-Station Brocken). Rot = Sturmwarnung, Böen ab 75 oder Mittelwind ab 50 km/h, Eisregen. Grün = Böen unter 55 und Mittelwind unter 35 km/h plus Fernsicht oder Sonne",
-   "warum": "Beste Brocken-Ampel der Woche (gelb): Gipfel Mittelwind 35, Böen 46 km/h, Fernsicht 0 h, Sonne 1.2 h",
+   "warum": "Beste Brocken-Ampel der Woche (gelb): Gipfel Mittelwind 35, Böen 46 km/h, Fernsicht 0 h, Sonne 1,2 h",
    "sterne": 2,
    "brocken": {
     "ampel": "gelb",
@@ -778,7 +778,7 @@
   },
   {
    "titel": "Brockenbahn, Brockenhaus und Gipfel",
-   "etikett": "Sicht-Tag",
+   "etikett": "Brocken-Ampel",
    "symbol": "mountain",
    "regel": "Wichtigster Punkt, wird nie gestrichen: Tag mit der besten Brocken-Ampel (DWD-Station Brocken). Rot = Sturmwarnung, Böen ab 75 oder Mittelwind ab 50 km/h, Eisregen. Grün = Böen unter 55 und Mittelwind unter 35 km/h plus Fernsicht oder Sonne"
   },
