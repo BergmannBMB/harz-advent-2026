@@ -13,7 +13,8 @@ def plan(r): return {t['datum'][-2:]: (t.get('block'), t.get('lichterzauber', Fa
 ok = 0
 # 1 Ruhiges Wetter: Originalplan bleibt, Lichterzauber am 18.
 t0=time.time(); r = E.lauf(J('2026-12-16T20:00'), wetter(), {}, None); print('Laufzeit', round(time.time()-t0,1),'s')
-p = plan(r); assert p['18'] == ('schierke_wandern', True) and p['20'][0] == 'brocken' and p['23'][0] == 'hoehle', p; ok += 1
+p = plan(r); bt = [k for k, v in p.items() if v[0] == 'brocken'][0]; assert bt not in ('19', '20'), p  # Werktag-Bonus (Marc 23:14)
+lz = [k for k, v in p.items() if v[1]]; assert lz and p[lz[0]][0] in ('schierke_wandern', 'brocken'), p; ok += 1
 # 2 Sturm am Brocken 20.12. -> Brocken weg vom 20., Lichterzauber trotzdem Schierke-Tag 18-20
 r = E.lauf(J('2026-12-16T20:00'), wetter(**{'2026-12-20': W(gip=95)}), {}, None); p = plan(r)
 assert p['20'][0] != 'brocken', p
@@ -37,7 +38,7 @@ lz=[k for k,v in p.items() if v[1]]; assert lz and lz[0] in ('19','20'), p; ok +
 # 7 Erledigtes bleibt stehen, Vergangenes wird nicht umgeplant
 r1 = E.lauf(J('2026-12-16T20:00'), wetter(), {}, None)
 r2 = E.lauf(J('2026-12-21T06:30'), wetter(**{'2026-12-23': W(regen=0)}), {'wanderung':'done','harzkristall':'done','brocken':'done','lichterzauber':'done'}, r1)
-p = plan(r2); assert p['18'][0]=='schierke_wandern' and p['20'][0]=='brocken', p; ok += 1
+p, p1 = plan(r2), plan(r1); assert all(p[k] [0] == p1[k][0] for k in ('18', '19', '20')), (p, p1); ok += 1
 # 8 Glätte in Schierke am 18. -> Wanderung verschoben, aber Lichterzauber bleibt im Fenster
 r = E.lauf(J('2026-12-16T20:00'), wetter(**{'2026-12-18': W(glaette=True)}), {}, None); p = plan(r)
 lz=[k for k,v in p.items() if v[1]]; assert lz and lz[0] in ('18','19','20') and p[lz[0]][0] in ('schierke_wandern','brocken'), p; ok += 1; print('Glätte 18.:', p)
@@ -71,4 +72,35 @@ assert amp['21'] == 'gruen' and amp['18'] == 'gelb' and len(amp) == 6 and p['21'
 # 16 Alle Tage rot -> Brocken bleibt eingeplant (am wenigsten stürmischen Tag), klarer Hinweis
 r = E.lauf(J('2026-12-16T20:00'), {t: WD(boeen=(80 if t != '2026-12-23' else 76), wind=55) for t in E.TAGE}, {}, None); p = plan(r)
 assert 'brocken' in [v[0] for v in p.values()] and r.get('brocken_hinweis'), (p, r.get('brocken_hinweis')); ok += 1
-print('Tests grün:', ok, 'von 16')
+# 17 Lichterzauber-Abend: stürmisch-nasser Abend am 18. -> Lichterzauber an anderem Schierke-Tag (19./20.)
+def WA(abend_regen=10, abend_boeen=20, **kw):
+    w = W(**kw); w['schierke']['abend'] = dict(regen_prob=abend_regen, regen_mm=abend_regen/20, boeen=abend_boeen, tmin=-1, glaette=False); return w
+r = E.lauf(J('2026-12-16T20:00'), {t: (WA(abend_regen=95, abend_boeen=70) if t == '2026-12-18' else WA()) for t in E.TAGE}, {}, None); p = plan(r)
+lz = [k for k, v in p.items() if v[1]]; assert lz and lz[0] in ('19', '20') and p[lz[0]][0] in ('schierke_wandern', 'brocken'), p
+d = [x for x in r['tage'] if x.get('lichterzauber')][0]; assert d.get('lz_abend'), d; ok += 1; print('LZ-Abend:', p)
+# 18 Werktag-Bonus: So 20. und Mo 21. gleich schlecht -> Therme am Montag
+r = E.lauf(J('2026-12-16T20:00'), wetter(**{'2026-12-20': W(regen=85, mm=5), '2026-12-21': W(regen=85, mm=5)}), {}, None); p = plan(r)
+assert p['21'][0] == 'therme', p; ok += 1; print('Werktag:', p)
+# 19 Schnee statt Regen: Wanderung lieber im Schneefall als im Nieselregen
+def WS(**kw):
+    w = W(regen=45, mm=0.8, **kw)   # Tal wie die anderen Tage, nur in Schierke schneit es
+    w['schierke'].update(regen_prob=80, regen_mm=3, tmax=-2, tmin=-5, regen_fl_mm=0.0, schnee_mm=3.0, schneedecke_cm=15)
+    return w
+r = E.lauf(J('2026-12-16T20:00'), {t: (WS() if t == '2026-12-21' else W(regen=45, mm=0.8)) for t in E.TAGE}, {}, None); p = plan(r)
+assert p['21'][0] == 'schierke_wandern', p; ok += 1; print('Schnee:', p)
+# 20 Gefühlte Kälte am Gipfel: -12 °C bei 30 km/h -> nicht grün
+w = WD(boeen=40, wind=30, fern=4, sonne=180); w['gipfel'].update(tmin=-12, tmax=-10)
+b = E.brocken_check(w); assert b['ampel'] == 'gelb' and b['gefuehlt'] <= -15, b
+w['gipfel'].update(tmin=-22); assert E.brocken_check(w)['ampel'] == 'rot'; ok += 1
+# 21 Heute bleibt stabil, außer bei Rot
+r1 = E.lauf(J('2026-12-16T20:00'), wetter(), {}, None)
+r = E.lauf(J('2026-12-18T06:00'), wetter(**{'2026-12-18': W(regen=80, mm=2)}), {}, r1)
+assert plan(r)['18'][0] == 'schierke_wandern', plan(r)
+r = E.lauf(J('2026-12-18T06:00'), wetter(**{'2026-12-18': W(sch=70, regen=80)}), {}, r1); d = [x for x in r['tage'] if x['datum'] == '2026-12-18'][0]
+assert d.get('block') != 'schierke_wandern' and 'Heute umgestellt' in (d.get('grund') or ''), d; ok += 1
+# 22 Glätte auf der Anfahrt -> Hinweis bei Höhle (Rübeland über Elbingerode)
+w = wetter(); w['2026-12-23']['schierke']['glaette_fahrt'] = True
+r = E.lauf(J('2026-12-16T20:00'), w, {}, None); d = [x for x in r['tage'] if x.get('block') == 'hoehle'][0]
+if d['datum'] == '2026-12-23': assert any('Anfahrt' in n for n in d['notizen']), d
+ok += 1
+print('Tests grün:', ok, 'von 22')

@@ -227,6 +227,8 @@ details.regeln li .ld-tag{margin-right:6px}
 .dot{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;vertical-align:-1px;background:#bbb}.dot.gruen{background:#2f9e44}.dot.gelb{background:#f2b705}.dot.rot{background:#d9480f}
 .bampel-f{font-size:.75rem;opacity:.8;margin:.5rem 0 0;line-height:1.5}
 .ld-note.dwd{color:#9a3412;font-weight:600}
+
+.ld-note.lzab{color:#7c4a03}
 </style>
 </head>
 <body>
@@ -483,10 +485,10 @@ details.regeln li .ld-tag{margin-right:6px}
     if(LAGE.brocken_hinweis)h+='<p class="tip warn">'+svg('alert')+'<span><b>Brocken:</b> '+esc(LAGE.brocken_hinweis)+'</span></p>';
     var bw=LAGE.tage.filter(function(t){return t.brocken&&!t.vergangen;});
     if(bw.length){var AN={gruen:'grün',gelb:'gelb',rot:'rot',grau:'–'};
-      h+='<div class="bampel"><p class="bampel-h">'+svg('mountain')+'<b>Brocken-Ampel der Woche</b> <small>Gipfel 9–16 Uhr · DWD-Station Brocken</small></p><table><thead><tr><th>Tag</th><th></th><th>Wind / Böen</th><th>Fernsicht</th><th>Sonne</th></tr></thead><tbody>'+
-        bw.map(function(t){var b=t.brocken;return '<tr class="'+(t.block==='brocken'?'sel':'')+'" title="'+esc(b.text)+'"><td>'+esc(t.name)+(t.block==='brocken'?' ◀':'')+'</td><td><span class="dot '+b.ampel+'" aria-label="'+AN[b.ampel]+'"></span></td><td>'+n(b.wind)+' / '+n(b.boeen)+' km/h</td><td>'+(b.fernsicht_h==null?'–':b.fernsicht_h+' h')+'</td><td>'+(b.sonne_h==null?'–':mm(b.sonne_h)+' h')+'</td></tr>'+
+      h+='<div class="bampel"><p class="bampel-h">'+svg('mountain')+'<b>Brocken-Ampel der Woche</b> <small>Gipfel 9–16 Uhr · DWD-Station Brocken</small></p><table><thead><tr><th>Tag</th><th></th><th>Wind / Böen</th><th>Sicht / Sonne</th><th>gefühlt</th></tr></thead><tbody>'+
+        bw.map(function(t){var b=t.brocken;return '<tr class="'+(t.block==='brocken'?'sel':'')+'" title="'+esc(b.text)+'"><td>'+esc(t.name)+(t.block==='brocken'?' ◀':'')+'</td><td><span class="dot '+b.ampel+'" aria-label="'+AN[b.ampel]+'"></span></td><td>'+n(b.wind)+' / '+n(b.boeen)+' km/h</td><td>'+(b.fernsicht_h==null?'–':b.fernsicht_h+' h')+' / '+(b.sonne_h==null?'–':mm(b.sonne_h)+' h')+'</td><td>'+(b.gefuehlt==null?'–':n(b.gefuehlt)+' °C')+'</td></tr>'+
           ((b.warnungen||[]).length?'<tr class="wrow"><td colspan="5">'+svg('alert')+'DWD-Warnung: '+esc(b.warnungen.join(', '))+'</td></tr>':'');}).join('')+
-        '</tbody></table><p class="bampel-f"><span class="dot rot"></span> Sturmwarnung, Böen ab 75 oder Mittelwind ab 50 km/h · <span class="dot gelb"></span> machbar, windig oder in Wolken · <span class="dot gruen"></span> Böen unter 55, Mittelwind unter 35 km/h und Fernsicht. ◀ = eingeplant.</p></div>';}
+        '</tbody></table><p class="bampel-f"><span class="dot rot"></span> Sturmwarnung, Böen ab 75 oder Mittelwind ab 50 km/h · <span class="dot gelb"></span> machbar, windig oder in Wolken · <span class="dot gruen"></span> Böen unter 55, Mittelwind unter 35 km/h und Fernsicht. Gefühlt ab −15 °C höchstens gelb, ab −28 °C rot. Sicht = Stunden mit mind. 10 km Fernsicht. ◀ = eingeplant.</p></div>';}
     h+='<div class="lage-list">';
     LAGE.tage.forEach(function(t){
       var cls='lage-day'+(t.vergangen?' past':'')+(t.verschoben?' moved':'')+(t.datum===heute?' today-day':'');
@@ -497,6 +499,7 @@ details.regeln li .ld-tag{margin-right:6px}
         '<a class="ld-title" href="#'+esc(t.section)+'">'+esc(t.titel)+(t.lichterzauber?' <span class="lz">'+svg('sparkle')+' + Lichterzauber ab 17 Uhr</span>':'')+'</a>'+
         ((t.wetter&&t.wetter.warnungen&&t.wetter.warnungen.length&&!t.vergangen)?'<p class="ld-note dwd">'+svg('alert')+'Amtliche DWD-Warnung: '+esc(t.wetter.warnungen.join(', '))+'</p>':'')+
         wetterBlock(t)+
+        (t.lz_abend&&!t.vergangen?'<p class="ld-note lzab">'+svg('sparkle')+'Lichterzauber-Abend Schierke (17–20 Uhr): '+n(t.lz_abend.tmin)+' °C · Regen '+n(t.lz_abend.regen_prob)+' % · Böen '+n(t.lz_abend.boeen)+' km/h'+(t.lz_abend.glaette?' · <b>Glätte möglich</b>':'')+'</p>':'')+
         (t.warum&&!t.vergangen&&!t.grund?'<p class="ld-note why">'+svg('check')+esc(t.warum)+'</p>':'')+
         (t.grund?'<p class="ld-note">'+svg('info')+esc(t.grund)+'</p>':'')+
         ((t.notizen||[]).map(function(x){return '<p class="ld-note">'+svg('alert')+esc(x)+'</p>';}).join(''))+
@@ -504,7 +507,8 @@ details.regeln li .ld-tag{margin-right:6px}
     h+='</div>';
     if(LAGE.etiketten)h+='<details class="regeln"><summary>'+svg('info')+'So plant die Automatik – Etiketten je Programmpunkt</summary><ul>'+
       LAGE.etiketten.map(function(e){return '<li><span class="ld-tag">'+svg(e.symbol)+esc(e.etikett)+'</span><b>'+esc(e.titel)+'</b><br>'+esc(e.regel)+'</li>';}).join('')+
-      '<li><span class="ld-tag">'+svg('sparkle')+'Lichterzauber</span><b>Schierke ab 17 Uhr</b><br>Nur Fr–So (18.–20.12.), immer am Wander- oder Brocken-Tag</li></ul></details>';
+      '<li><span class="ld-tag">'+svg('sparkle')+'Lichterzauber</span><b>Schierke ab 17 Uhr</b><br>Nur Fr–So (18.–20.12.), immer am Wander- oder Brocken-Tag – an dem mit dem besten Abendwetter (17–20 Uhr, Schierke)</li>'+
+      '<li><span class="ld-tag">'+svg('calendar')+'Stabilität</span><b>Heute und die nächsten Tage</b><br>Der laufende Tag wird nur bei Rot umgestellt (Sturm, Glätte, Warnung). Weit entfernte Tage werden vorsichtiger verschoben, weil die Prognose dort noch unsicher ist</li></ul></details>';
     box.innerHTML=h;
     var rb=document.getElementById('refresh');if(rb)rb.onclick=function(){refresh(true);};
     // Sterne = Passung Programm ↔ Wetter des Tages; Übersichtskarten folgen dem aktuellen Plan
