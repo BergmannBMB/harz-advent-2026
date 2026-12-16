@@ -11,7 +11,10 @@ Keine KI, keine Kosten. Regeln (Marc 16.12.2026 20:12 „Ja, so bauen“):
   Wanderungen nur bei Böen < 50 km/h und ohne Glätte,
   ab 60 % Regenwahrscheinlichkeit Schlechtwetterziele vorziehen.
   Lichterzauber (18.–20.12., Schierke) immer mit einem Schierke-Tag kombinieren (Marc 20:13).
-  Blöcke mit nur einem belegten Öffnungstag (Schloss Mo, Therme Di) werden nicht verschoben.
+Überarbeitung 16.12.2026 21:10 (Marc): jeder Programmpunkt trägt ein Wetter-Etikett.
+  Schlechtwetter-Tagesevent (Therme) → schlechtester Tag, Museum/Höhle → zweitschlechtester,
+  Brocken → bester Sicht-Tag (wenig Wind, wenig tiefe Wolken, gute Sicht), Wanderung → bestes Draußen-Wetter,
+  gemischte Ziele neutral. Öffnung: Therme, Höhle, Harzkristall täglich; Schloss+Tetzner nicht sonntags.
 """
 from __future__ import annotations
 import itertools, json, os, sys, urllib.request, urllib.parse, datetime as dt
@@ -31,19 +34,31 @@ ORTE = {  # Name: (Breite, Länge, Höhe m)
 BLOECKE = {
     "schierke_wandern": dict(titel="Winterwanderung Elend–Schierke", section="d18", orig="2026-12-18",
                              fenster=TAGE[1:7], region="schierke", art="wandern", prio=2,
-                             items=["wanderung", "feuerstein"]),
+                             items=["wanderung", "feuerstein"],
+                             etikett="Draußen-Tag", symbol="walk",
+                             regel="Bestes Draußen-Wetter in Schierke: trocken, Böen unter 50 km/h, keine Glätte"),
     "glas_quedlinburg": dict(titel="Harzkristall und Quedlinburg", section="d19", orig="2026-12-19",
                              fenster=TAGE[1:6], region="nordost", art="markt", prio=3,
                              items=["harzkristall", "quedlinburg"],
-                             hinweis_fenster="Quedlinburger Markt endet am 22.12."),
+                             etikett="Gemischt", symbol="cloudsun",
+                             regel="Halb drinnen (Glasmanufaktur), halb draußen (Markt) – mittleres Wetter genügt; Quedlinburger Markt nur bis 22.12."),
     "brocken": dict(titel="Brockenbahn, Brockenhaus und Gipfel", section="d20", orig="2026-12-20",
-                    fenster=TAGE[1:7], region="schierke", art="gipfel", prio=3, items=["brocken", "brockenhaus"]),
+                    fenster=TAGE[1:7], region="schierke", art="gipfel", prio=3, items=["brocken", "brockenhaus"],
+                    etikett="Sicht-Tag", symbol="mountain",
+                    regel="Bester Brocken-Tag: Böen am Gipfel unter 60 km/h, kein Eisregen, wenig tiefe Wolken, gute Fernsicht"),
     "schloss": dict(titel="Schloss, Holzkunst und Altstadt", section="d21", orig="2026-12-21",
-                    fenster=["2026-12-21"], region="wernigerode", art="stadt", prio=3, items=["schloss", "tetzner"]),
+                    fenster=["2026-12-18", "2026-12-19", "2026-12-21", "2026-12-22", "2026-12-23"],
+                    region="wernigerode", art="stadt", prio=3, items=["schloss", "tetzner"],
+                    etikett="Stadt-Tag", symbol="castle",
+                    regel="Fast wetterunabhängig (Schloss drinnen, kurze Wege) – füllt die übrigen Tage; nicht sonntags (Tetzner-Laden)"),
     "therme": dict(titel="Saunatag in Thale", section="d22", orig="2026-12-22",
-                   fenster=["2026-12-22"], region="thale", art="innen", prio=2, items=["therme"]),
+                   fenster=TAGE[1:7], region="thale", art="therme", prio=2, items=["therme"],
+                   etikett="Schlechtwetter-Tagesevent", symbol="rain2",
+                   regel="Ganzer Tag drinnen – kommt auf den voraussichtlich schlechtesten Tag"),
     "hoehle": dict(titel="Baumannshöhle und Kloster Michaelstein", section="d23", orig="2026-12-23",
-                   fenster=TAGE[1:7], region="ruebeland", art="innen", prio=2, items=["hoehle", "kloster"]),
+                   fenster=TAGE[1:7], region="ruebeland", art="innen", prio=2, items=["hoehle", "kloster"],
+                   etikett="Schlechtwetter-Tag", symbol="cave",
+                   regel="Höhle und Kloster drinnen – kommt auf den zweitschlechtesten Tag"),
 }
 LICHTERZAUBER_TAGE = ["2026-12-18", "2026-12-19", "2026-12-20"]  # offiziell 28.11.2026–03.01.2027 jeweils Fr–So (Veranstaltungsseite, abgerufen 16.12.2026)
 RESERVE_INNEN = ["Luftfahrtmuseum Wernigerode", "Zinnfigurenmuseum Goslar", "Meiers Wunder in Holz (Altenau)"]
@@ -62,7 +77,7 @@ def wetter_laden() -> dict:
         q = dict(latitude=lat, longitude=lon, elevation=h, timezone="Europe/Berlin",
                  start_date=TAGE[0], end_date=TAGE[-1], wind_speed_unit="kmh",
                  hourly="temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,"
-                        "wind_speed_10m,wind_gusts_10m,cloud_cover_low",
+                        "wind_speed_10m,wind_gusts_10m,cloud_cover_low,visibility",
                  daily="weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,"
                        "apparent_temperature_min,precipitation_probability_max,precipitation_sum,"
                        "wind_speed_10m_max,wind_gusts_10m_max")
@@ -100,32 +115,83 @@ def tageswetter(roh: dict) -> dict:
                 regen_mm=round(mm_tag, 1),
                 wind=round(max(g("wind_speed_10m") or [0])), boeen=round(max(g("wind_gusts_10m") or [0])),
                 wolken_tief=round(sum(g("cloud_cover_low")) / max(len(g("cloud_cover_low")), 1)),
+                sicht_km=round(sorted(g("visibility"))[len(g("visibility")) // 2] / 1000, 1) if g("visibility") else None,
                 glaette=glaette, eis=eis)
     return res
 
 # ------------------------------------------------------------------ Bewertung
+def draussen_note(w: dict) -> float:
+    """0 (scheußlich) bis 10 (ideal) für einen Ort, Tageszeit 9–16 Uhr."""
+    if not w:
+        return 5.0
+    n = 10.0
+    n -= w["regen_prob"] / 15.0                       # 90 % → −6
+    n -= min(w.get("regen_mm") or 0, 6) * 0.6         # 5 mm → −3
+    n -= max(0, w["boeen"] - 30) / 8.0                # 70 km/h → −5
+    n -= 2.0 if w["glaette"] else 0
+    n -= 1.0 if (w.get("gefuehlt_max") is not None and w["gefuehlt_max"] < -5) else 0
+    return round(max(0.0, min(10.0, n)), 1)
+
+def sicht_note(w: dict) -> float:
+    """0–10: Fernsicht am Brocken-Gipfel (tiefe Wolken, Sichtweite, Nebel)."""
+    if not w:
+        return 5.0
+    n = 10.0 - w["wolken_tief"] / 12.0                # 100 % → −8,3
+    sk = w.get("sicht_km")
+    if sk is not None:
+        n -= 3.0 if sk < 1 else (1.5 if sk < 5 else 0)
+    n -= 2.0 if w.get("code") in (45, 48) else 0
+    n -= w["regen_prob"] / 40.0
+    return round(max(0.0, min(10.0, n)), 1)
+
+def passung(block: str, w: dict) -> int:
+    """1–5 Sterne: wie gut passt der Programmpunkt zum Wetter dieses Tages (Marc 16.12.2026 21:11)."""
+    art = BLOECKE[block]["art"]
+    tal, sch, gip = w.get("tal", {}), w.get("schierke", {}), w.get("gipfel", {})
+    q = draussen_note(tal)
+    if art == "wandern":
+        v = 1 if (sch and (sch["boeen"] >= GRENZE_WANDERN or sch["glaette"])) else draussen_note(sch) / 2
+    elif art == "gipfel":
+        v = 1 if (gip and (gip["boeen"] >= GRENZE_GIPFEL or gip["eis"])) else (0.75 * sicht_note(gip) + 0.25 * draussen_note(gip)) / 2
+    elif art == "markt":
+        v = 2.5 + q * 0.25
+    elif art == "stadt":
+        v = 3 + q * 0.2
+    else:  # therme, innen: je schlechter das Wetter draußen, desto besser die Wahl
+        v = 2 + (10 - q) * 0.3
+    return int(max(1, min(5, round(v))))
+
 def bewerte(block: str, tag: str, w: dict) -> tuple[float, list[str]]:
     b = BLOECKE[block]; s = 0.0; notes = []
     tal, sch, gip = w.get("tal", {}), w.get("schierke", {}), w.get("gipfel", {})
-    if b["art"] == "gipfel" and gip:
-        if gip["boeen"] >= GRENZE_GIPFEL or gip["eis"]:
+    q_tal = draussen_note(tal)
+    if b["art"] == "gipfel":
+        sn = sicht_note(gip)
+        s += sn + 0.3 * draussen_note(gip)
+        if gip and (gip["boeen"] >= GRENZE_GIPFEL or gip["eis"]):
             s -= 8; notes.append(f"Gipfel: Böen bis {gip['boeen']} km/h{' und Eisregen' if gip['eis'] else ''} – kein Gipfelspaziergang")
-        if gip["wolken_tief"] >= 80:
-            s -= 2; notes.append("Gipfel vermutlich in Wolken – Sicht schlecht, Museum im Fokus")
-        if gip["regen_prob"] >= GRENZE_REGEN:
-            s -= 2; notes.append(f"Regen-/Schneerisiko {gip['regen_prob']} % am Gipfel")
-    if b["art"] == "wandern" and sch:
-        if sch["boeen"] >= GRENZE_WANDERN or sch["glaette"]:
+        if sn < 4:
+            notes.append("Gipfel vermutlich in Wolken – Sicht schlecht, Brockenhaus im Fokus")
+        if gip and gip["regen_prob"] >= GRENZE_REGEN:
+            notes.append(f"Regen-/Schneerisiko {gip['regen_prob']} % am Gipfel")
+    elif b["art"] == "wandern":
+        s += draussen_note(sch)
+        if sch and (sch["boeen"] >= GRENZE_WANDERN or sch["glaette"]):
             s -= 6; notes.append(f"Wanderung: {'Glättegefahr' if sch['glaette'] else ''}{' und ' if sch['glaette'] and sch['boeen'] >= GRENZE_WANDERN else ''}{'Böen bis %d km/h' % sch['boeen'] if sch['boeen'] >= GRENZE_WANDERN else ''} – kürzen oder verschieben")
-        if sch["regen_prob"] >= GRENZE_REGEN:
-            s -= 3; notes.append(f"Regenrisiko {sch['regen_prob']} %")
-    if b["art"] == "markt" and tal:
-        if tal["regen_prob"] >= GRENZE_REGEN:
-            s -= 2; notes.append(f"Regenrisiko {tal['regen_prob']} % – Markt eher kurz")
-        if tal["glaette"]:
-            s -= 1; notes.append("Glätte möglich – vorsichtig fahren")
-    if b["art"] == "innen" and tal and tal["regen_prob"] >= GRENZE_REGEN:
-        s += 2; notes.append("Schlechtwettertag – Innenprogramm passt")
+        if sch and sch["regen_prob"] >= GRENZE_REGEN:
+            notes.append(f"Regenrisiko {sch['regen_prob']} %")
+    elif b["art"] == "markt":
+        s += 0.4 * q_tal
+        if tal and tal["regen_prob"] >= GRENZE_REGEN:
+            notes.append(f"Regenrisiko {tal['regen_prob']} % – Markt eher kurz")
+        if tal and tal["glaette"]:
+            notes.append("Glätte möglich – vorsichtig fahren")
+    elif b["art"] == "stadt":
+        s += 0.2 * q_tal
+    elif b["art"] == "therme":
+        s += 1.0 * (10 - q_tal)
+    elif b["art"] == "innen":
+        s += 0.6 * (10 - q_tal)
     return s, notes
 
 def plane(wetter: dict, status: dict, fix: dict, start: str) -> dict:
@@ -159,7 +225,7 @@ def plane(wetter: dict, status: dict, fix: dict, start: str) -> dict:
                 continue
             s += sc(b, t)
             if t != BLOECKE[b]["orig"]:
-                s -= 1.0
+                s -= 0.8   # leichte Treue zum Originalplan, damit kleine Prognoseschwankungen nichts umwerfen
         plan = dict(fix); plan.update({t: None for t in frei})
         plan.update({t: b for b, t in zip(pool, perm) if t})
         if not lz_erledigt and status.get("lichterzauber") != "skip":
@@ -199,26 +265,35 @@ def lauf(jetzt: dt.datetime, wetter: dict, status: dict, vorher: dict | None) ->
         elif b:
             B = BLOECKE[b]
             score, notes = bewerte(b, t, wetter.get(t, {}))
+            w_t = wetter.get(t, {})
+            q = draussen_note(w_t.get("schierke" if B["art"] == "wandern" else "tal", {}))
+            sn = sicht_note(w_t.get("gipfel", {}))
+            kand = [x for x in TAGE[1:7] if x >= start]
+            qs = sorted(kand, key=lambda x: draussen_note(wetter.get(x, {}).get("tal", {})))
+            rang = qs.index(t) + 1 if t in qs else None
+            if B["art"] == "therme":
+                warum = f"Draußen-Note {q}/10" + (" – schlechtester Tag der verbleibenden Woche" if rang == 1 else f" – {rang}.-schlechtester Tag")
+            elif B["art"] == "innen":
+                warum = f"Draußen-Note {q}/10" + (f" – {rang}.-schlechtester Tag" if rang and rang > 1 else " – schlechtester Tag")
+            elif B["art"] == "gipfel":
+                warum = f"Brocken-Sicht {sn}/10, Böen Gipfel {w_t.get('gipfel', {}).get('boeen', '–')} km/h"
+            elif B["art"] == "wandern":
+                warum = f"Draußen-Note Schierke {q}/10, Böen {w_t.get('schierke', {}).get('boeen', '–')} km/h"
+            else:
+                warum = f"Draußen-Note {q}/10 – passt"
             grund = None
             if t != B["orig"]:
-                n_orig = bewerte(b, B["orig"], wetter.get(B["orig"], {}))[1]
-                anderer = plan.get(B["orig"])
-                if any("Innenprogramm" in n for n in notes):
-                    grund = "Vorgezogen auf den Schlechtwettertag: " + "; ".join(notes)
-                elif n_orig:
-                    grund = f"Am {tagname(B['orig'])}: " + "; ".join(n_orig)
-                elif anderer and anderer != b:
-                    n_a = bewerte(anderer, B["orig"], wetter.get(B["orig"], {}))[1]
-                    grund = f"Platz getauscht mit „{BLOECKE[anderer]['titel']}“" + (f" ({'; '.join(n_a)})" if n_a else "") + \
-                            " – so passt das Wetter insgesamt besser"
-                else:
-                    grund = "Nachgeholt bzw. neu verteilt"
+                grund = f"Verlegt vom {tagname(B['orig'])} ({B['etikett']}): {warum}"
             eintrag.update(block=b, titel=B["titel"], section=B["section"], notizen=notes,
-                           verschoben=(t != B["orig"]), urspruenglich=tagname(B["orig"]), grund=grund)
+                           verschoben=(t != B["orig"]), urspruenglich=tagname(B["orig"]), grund=grund,
+                           etikett=B["etikett"], symbol=B["symbol"], regel=B["regel"], warum=warum,
+                           sterne=passung(b, w_t))
         else:
             eintrag.update(titel="Freier Tag – Reserve", section="reserve", notizen=[])
         if t == lz:
             eintrag["lichterzauber"] = True
+        if wetter.get(t):
+            eintrag["noten"] = dict(draussen=draussen_note(wetter[t].get("tal", {})), sicht=sicht_note(wetter[t].get("gipfel", {})))
         w = wetter.get(t, {}).get("tal")
         if w and t not in (TAGE[0], TAGE[-1]) and not eintrag.get("vergangen"):
             if w["regen_prob"] >= GRENZE_REGEN:
@@ -235,7 +310,8 @@ def lauf(jetzt: dt.datetime, wetter: dict, status: dict, vorher: dict | None) ->
     return dict(stand=jetzt.isoformat(timespec="minutes"), planung_ab=start, tage=tage,
                 plan_roh={t: plan.get(t) for t in TAGE[1:7]}, nicht_eingeplant=offen, status=status,
                 regeln=dict(gipfel_boeen=GRENZE_GIPFEL, wandern_boeen=GRENZE_WANDERN, regen=GRENZE_REGEN),
-                quelle="Open-Meteo (Tal Wernigerode 240 m, Schierke 600 m, Brocken 1141 m) · alle Wetterwerte für die Tageszeit 9–16 Uhr")
+                etiketten=[dict(titel=B["titel"], etikett=B["etikett"], symbol=B["symbol"], regel=B["regel"]) for B in BLOECKE.values()],
+                quelle="Open-Meteo (Wernigerode 240 m, Schierke 600 m, Brockengipfel 1141 m) · alle Wetterwerte für die Tageszeit 9–16 Uhr")
 
 def haken_lesen(ordner: str) -> dict:
     st = {}

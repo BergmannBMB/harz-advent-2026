@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T20:30+01:00",
+ "stand": "2026-12-16T21:11+01:00",
  "planung_ab": "2026-12-17",
  "tage": [
   {
@@ -9,28 +9,30 @@
     "tal": {
      "code": 3,
      "tmax": 8.9,
-     "tmin": 6.8,
-     "gefuehlt_max": 5.7,
+     "tmin": 6.9,
+     "gefuehlt_max": 5.6,
      "gefuehlt_min": 2.4,
      "regen_prob": 3,
      "regen_mm": 0.0,
-     "wind": 20,
-     "boeen": 50,
-     "wolken_tief": 16,
+     "wind": 21,
+     "boeen": 52,
+     "wolken_tief": 10,
+     "sicht_km": 37.5,
      "glaette": false,
      "eis": false
     },
     "schierke": {
      "code": 3,
      "tmax": 5.7,
-     "tmin": 3.5,
-     "gefuehlt_max": 2.3,
-     "gefuehlt_min": -0.1,
+     "tmin": 3.6,
+     "gefuehlt_max": 2.2,
+     "gefuehlt_min": -0.0,
      "regen_prob": 10,
      "regen_mm": 0.0,
      "wind": 14,
-     "boeen": 31,
-     "wolken_tief": 89,
+     "boeen": 32,
+     "wolken_tief": 87,
+     "sicht_km": 6.1,
      "glaette": false,
      "eis": false
     },
@@ -39,19 +41,24 @@
      "tmax": 1.8,
      "tmin": 0.5,
      "gefuehlt_max": -4.0,
-     "gefuehlt_min": -5.7,
+     "gefuehlt_min": -5.8,
      "regen_prob": 5,
      "regen_mm": 0.0,
-     "wind": 31,
-     "boeen": 111,
+     "wind": 32,
+     "boeen": 108,
      "wolken_tief": 94,
+     "sicht_km": 6.1,
      "glaette": false,
      "eis": false
     }
    },
    "vergangen": false,
    "titel": "Ankommen in Wernigerode",
-   "section": "d17"
+   "section": "d17",
+   "noten": {
+    "draussen": 7.1,
+    "sicht": 2.0
+   }
   },
   {
    "datum": "2026-12-18",
@@ -68,6 +75,7 @@
      "wind": 15,
      "boeen": 34,
      "wolken_tief": 0,
+     "sicht_km": 42.8,
      "glaette": false,
      "eis": false
     },
@@ -82,6 +90,7 @@
      "wind": 7,
      "boeen": 17,
      "wolken_tief": 0,
+     "sicht_km": 59.4,
      "glaette": false,
      "eis": false
     },
@@ -96,18 +105,29 @@
      "wind": 24,
      "boeen": 85,
      "wolken_tief": 4,
+     "sicht_km": 59.4,
      "glaette": false,
      "eis": false
     }
    },
    "vergangen": false,
-   "block": "glas_quedlinburg",
-   "titel": "Harzkristall und Quedlinburg",
-   "section": "d19",
+   "block": "schierke_wandern",
+   "titel": "Winterwanderung Elend–Schierke",
+   "section": "d18",
    "notizen": [],
-   "verschoben": true,
-   "urspruenglich": "Sa 19.12.",
-   "grund": "Am Sa 19.12.: Regenrisiko 61 % – Markt eher kurz",
+   "verschoben": false,
+   "urspruenglich": "Fr 18.12.",
+   "grund": null,
+   "etikett": "Draußen-Tag",
+   "symbol": "walk",
+   "regel": "Bestes Draußen-Wetter in Schierke: trocken, Böen unter 50 km/h, keine Glätte",
+   "warum": "Draußen-Note Schierke 9.5/10, Böen 17 km/h",
+   "sterne": 5,
+   "lichterzauber": true,
+   "noten": {
+    "draussen": 9.0,
+    "sicht": 9.4
+   },
    "reserve_tipp": "Gutes Draußen-Wetter – Reserve: Ilsetal Ilsenburg, Sandsteinhöhlen Blankenburg, Panoramaweg Schierke"
   },
   {
@@ -125,6 +145,7 @@
      "wind": 17,
      "boeen": 33,
      "wolken_tief": 26,
+     "sicht_km": 42.4,
      "glaette": false,
      "eis": false
     },
@@ -139,6 +160,7 @@
      "wind": 26,
      "boeen": 104,
      "wolken_tief": 55,
+     "sicht_km": 46.2,
      "glaette": false,
      "eis": false
     },
@@ -153,20 +175,28 @@
      "wind": 23,
      "boeen": 77,
      "wolken_tief": 75,
+     "sicht_km": 46.2,
      "glaette": true,
      "eis": false
     }
    },
    "vergangen": false,
-   "block": "hoehle",
-   "titel": "Baumannshöhle und Kloster Michaelstein",
-   "section": "d23",
-   "notizen": [
-    "Schlechtwettertag – Innenprogramm passt"
-   ],
+   "block": "therme",
+   "titel": "Saunatag in Thale",
+   "section": "d22",
+   "notizen": [],
    "verschoben": true,
-   "urspruenglich": "Mi 23.12.",
-   "grund": "Vorgezogen auf den Schlechtwettertag: Schlechtwettertag – Innenprogramm passt",
+   "urspruenglich": "Di 22.12.",
+   "grund": "Verlegt vom Di 22.12. (Schlechtwetter-Tagesevent): Draußen-Note 5.2/10 – schlechtester Tag der verbleibenden Woche",
+   "etikett": "Schlechtwetter-Tagesevent",
+   "symbol": "rain2",
+   "regel": "Ganzer Tag drinnen – kommt auf den voraussichtlich schlechtesten Tag",
+   "warum": "Draußen-Note 5.2/10 – schlechtester Tag der verbleibenden Woche",
+   "sterne": 3,
+   "noten": {
+    "draussen": 5.2,
+    "sicht": 2.0
+   },
    "reserve_tipp": "Schlechtwetter-Alternativen: Luftfahrtmuseum Wernigerode, Zinnfigurenmuseum Goslar, Meiers Wunder in Holz (Altenau)"
   },
   {
@@ -184,6 +214,7 @@
      "wind": 4,
      "boeen": 10,
      "wolken_tief": 12,
+     "sicht_km": 15.5,
      "glaette": false,
      "eis": false
     },
@@ -198,6 +229,7 @@
      "wind": 6,
      "boeen": 34,
      "wolken_tief": 19,
+     "sicht_km": 20.1,
      "glaette": false,
      "eis": false
     },
@@ -212,6 +244,7 @@
      "wind": 5,
      "boeen": 30,
      "wolken_tief": 36,
+     "sicht_km": 20.1,
      "glaette": false,
      "eis": false
     }
@@ -224,7 +257,15 @@
    "verschoben": false,
    "urspruenglich": "So 20.12.",
    "grund": null,
-   "lichterzauber": true,
+   "etikett": "Sicht-Tag",
+   "symbol": "mountain",
+   "regel": "Bester Brocken-Tag: Böen am Gipfel unter 60 km/h, kein Eisregen, wenig tiefe Wolken, gute Fernsicht",
+   "warum": "Brocken-Sicht 6.4/10, Böen Gipfel 30 km/h",
+   "sterne": 3,
+   "noten": {
+    "draussen": 8.2,
+    "sicht": 6.4
+   },
    "reserve_tipp": "Gutes Draußen-Wetter – Reserve: Ilsetal Ilsenburg, Sandsteinhöhlen Blankenburg, Panoramaweg Schierke"
   },
   {
@@ -242,6 +283,7 @@
      "wind": 11,
      "boeen": 26,
      "wolken_tief": 44,
+     "sicht_km": 1.0,
      "glaette": false,
      "eis": false
     },
@@ -256,6 +298,7 @@
      "wind": 12,
      "boeen": 65,
      "wolken_tief": 84,
+     "sicht_km": 0.2,
      "glaette": false,
      "eis": false
     },
@@ -270,6 +313,7 @@
      "wind": 12,
      "boeen": 56,
      "wolken_tief": 92,
+     "sicht_km": 0.2,
      "glaette": false,
      "eis": false
     }
@@ -282,6 +326,15 @@
    "verschoben": false,
    "urspruenglich": "Mo 21.12.",
    "grund": null,
+   "etikett": "Stadt-Tag",
+   "symbol": "castle",
+   "regel": "Fast wetterunabhängig (Schloss drinnen, kurze Wege) – füllt die übrigen Tage; nicht sonntags (Tetzner-Laden)",
+   "warum": "Draußen-Note 8.7/10 – passt",
+   "sterne": 5,
+   "noten": {
+    "draussen": 8.7,
+    "sicht": 0.0
+   },
    "reserve_tipp": "Gutes Draußen-Wetter – Reserve: Ilsetal Ilsenburg, Sandsteinhöhlen Blankenburg, Panoramaweg Schierke"
   },
   {
@@ -299,6 +352,7 @@
      "wind": 5,
      "boeen": 12,
      "wolken_tief": 38,
+     "sicht_km": 1.1,
      "glaette": false,
      "eis": false
     },
@@ -313,6 +367,7 @@
      "wind": 5,
      "boeen": 22,
      "wolken_tief": 52,
+     "sicht_km": 1.0,
      "glaette": false,
      "eis": false
     },
@@ -327,18 +382,28 @@
      "wind": 5,
      "boeen": 22,
      "wolken_tief": 52,
+     "sicht_km": 1.0,
      "glaette": false,
      "eis": false
     }
    },
    "vergangen": false,
-   "block": "therme",
-   "titel": "Saunatag in Thale",
-   "section": "d22",
+   "block": "glas_quedlinburg",
+   "titel": "Harzkristall und Quedlinburg",
+   "section": "d19",
    "notizen": [],
-   "verschoben": false,
-   "urspruenglich": "Di 22.12.",
-   "grund": null,
+   "verschoben": true,
+   "urspruenglich": "Sa 19.12.",
+   "grund": "Verlegt vom Sa 19.12. (Gemischt): Draußen-Note 8.9/10 – passt",
+   "etikett": "Gemischt",
+   "symbol": "cloudsun",
+   "regel": "Halb drinnen (Glasmanufaktur), halb draußen (Markt) – mittleres Wetter genügt; Quedlinburger Markt nur bis 22.12.",
+   "warum": "Draußen-Note 8.9/10 – passt",
+   "sterne": 5,
+   "noten": {
+    "draussen": 8.9,
+    "sicht": 3.4
+   },
    "reserve_tipp": "Gutes Draußen-Wetter – Reserve: Ilsetal Ilsenburg, Sandsteinhöhlen Blankenburg, Panoramaweg Schierke"
   },
   {
@@ -356,6 +421,7 @@
      "wind": 5,
      "boeen": 15,
      "wolken_tief": 85,
+     "sicht_km": 7.3,
      "glaette": false,
      "eis": false
     },
@@ -370,6 +436,7 @@
      "wind": 4,
      "boeen": 28,
      "wolken_tief": 93,
+     "sicht_km": 1.1,
      "glaette": false,
      "eis": false
     },
@@ -384,18 +451,28 @@
      "wind": 4,
      "boeen": 28,
      "wolken_tief": 93,
+     "sicht_km": 1.1,
      "glaette": true,
      "eis": false
     }
    },
    "vergangen": false,
-   "block": "schierke_wandern",
-   "titel": "Winterwanderung Elend–Schierke",
-   "section": "d18",
+   "block": "hoehle",
+   "titel": "Baumannshöhle und Kloster Michaelstein",
+   "section": "d23",
    "notizen": [],
-   "verschoben": true,
-   "urspruenglich": "Fr 18.12.",
-   "grund": "Platz getauscht mit „Harzkristall und Quedlinburg“ – so passt das Wetter insgesamt besser",
+   "verschoben": false,
+   "urspruenglich": "Mi 23.12.",
+   "grund": null,
+   "etikett": "Schlechtwetter-Tag",
+   "symbol": "cave",
+   "regel": "Höhle und Kloster drinnen – kommt auf den zweitschlechtesten Tag",
+   "warum": "Draußen-Note 8.5/10 – 3.-schlechtester Tag",
+   "sterne": 2,
+   "noten": {
+    "draussen": 8.5,
+    "sicht": 0.0
+   },
    "reserve_tipp": "Gutes Draußen-Wetter – Reserve: Ilsetal Ilsenburg, Sandsteinhöhlen Blankenburg, Panoramaweg Schierke"
   },
   {
@@ -413,6 +490,7 @@
      "wind": 5,
      "boeen": 14,
      "wolken_tief": 12,
+     "sicht_km": 10.3,
      "glaette": false,
      "eis": false
     },
@@ -427,6 +505,7 @@
      "wind": 18,
      "boeen": 49,
      "wolken_tief": 57,
+     "sicht_km": 4.6,
      "glaette": false,
      "eis": false
     },
@@ -441,22 +520,27 @@
      "wind": 18,
      "boeen": 49,
      "wolken_tief": 57,
+     "sicht_km": 4.6,
      "glaette": false,
      "eis": false
     }
    },
    "vergangen": false,
    "titel": "Abreise",
-   "section": "d24"
+   "section": "d24",
+   "noten": {
+    "draussen": 8.3,
+    "sicht": 3.0
+   }
   }
  ],
  "plan_roh": {
-  "2026-12-18": "glas_quedlinburg",
-  "2026-12-19": "hoehle",
+  "2026-12-18": "schierke_wandern",
+  "2026-12-19": "therme",
   "2026-12-20": "brocken",
   "2026-12-21": "schloss",
-  "2026-12-22": "therme",
-  "2026-12-23": "schierke_wandern"
+  "2026-12-22": "glas_quedlinburg",
+  "2026-12-23": "hoehle"
  },
  "nicht_eingeplant": [],
  "status": {},
@@ -465,5 +549,43 @@
   "wandern_boeen": 50,
   "regen": 60
  },
- "quelle": "Open-Meteo (Tal Wernigerode 240 m, Schierke 600 m, Brocken 1141 m) · alle Wetterwerte für die Tageszeit 9–16 Uhr"
+ "etiketten": [
+  {
+   "titel": "Winterwanderung Elend–Schierke",
+   "etikett": "Draußen-Tag",
+   "symbol": "walk",
+   "regel": "Bestes Draußen-Wetter in Schierke: trocken, Böen unter 50 km/h, keine Glätte"
+  },
+  {
+   "titel": "Harzkristall und Quedlinburg",
+   "etikett": "Gemischt",
+   "symbol": "cloudsun",
+   "regel": "Halb drinnen (Glasmanufaktur), halb draußen (Markt) – mittleres Wetter genügt; Quedlinburger Markt nur bis 22.12."
+  },
+  {
+   "titel": "Brockenbahn, Brockenhaus und Gipfel",
+   "etikett": "Sicht-Tag",
+   "symbol": "mountain",
+   "regel": "Bester Brocken-Tag: Böen am Gipfel unter 60 km/h, kein Eisregen, wenig tiefe Wolken, gute Fernsicht"
+  },
+  {
+   "titel": "Schloss, Holzkunst und Altstadt",
+   "etikett": "Stadt-Tag",
+   "symbol": "castle",
+   "regel": "Fast wetterunabhängig (Schloss drinnen, kurze Wege) – füllt die übrigen Tage; nicht sonntags (Tetzner-Laden)"
+  },
+  {
+   "titel": "Saunatag in Thale",
+   "etikett": "Schlechtwetter-Tagesevent",
+   "symbol": "rain2",
+   "regel": "Ganzer Tag drinnen – kommt auf den voraussichtlich schlechtesten Tag"
+  },
+  {
+   "titel": "Baumannshöhle und Kloster Michaelstein",
+   "etikett": "Schlechtwetter-Tag",
+   "symbol": "cave",
+   "regel": "Höhle und Kloster drinnen – kommt auf den zweitschlechtesten Tag"
+  }
+ ],
+ "quelle": "Open-Meteo (Wernigerode 240 m, Schierke 600 m, Brockengipfel 1141 m) · alle Wetterwerte für die Tageszeit 9–16 Uhr"
 }

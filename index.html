@@ -205,6 +205,19 @@ footer p{margin:4px 0}
 #install.pulse{animation:hp 1.2s ease 2}
 @keyframes hp{50%{box-shadow:0 0 0 6px rgba(199,154,60,.35)}}
 #install [hidden],#install[hidden]{display:none!important}
+.stand-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.stand-bar .stand{margin:0}
+.stand-bar small{color:#6f6a5c}
+.stand.quelle{font-size:12.5px;color:#7a7466;margin-top:2px}
+.ld-tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;letter-spacing:.02em;background:#e8efe6;color:var(--forest);border-radius:999px;padding:3px 10px;margin:4px 0 2px}
+.ld-tag .i{width:14px;height:14px}
+.ld-note.why{color:#355c4e}
+details.regeln{margin-top:14px;background:#fffaf0;border:1px solid #e5dcc7;border-radius:14px;padding:10px 14px}
+details.regeln summary{cursor:pointer;font-weight:700;color:var(--forest);display:flex;gap:6px;align-items:center}
+details.regeln ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+details.regeln li{font-size:14px;line-height:1.45}
+details.regeln li .ld-tag{margin-right:6px}
+.ld-stars{color:#c79a3c;font-size:14px;letter-spacing:1px;margin-left:4px}
 </style>
 </head>
 <body>
@@ -231,7 +244,7 @@ footer p{margin:4px 0}
  <div class="eyebrow"><svg class="i" aria-hidden="true"><use href="#i-cloudsun"/></svg> Aktuelle Lage · automatisch 6:00 und 17:00 Uhr · nach jedem Haken</div>
  <h2>Plan nach Wetterlage</h2>
  <div id="lage-box"><p class="note">Aktuelle Lage wird geladen …</p></div>
- <p class="note">Haken „Erledigt“ / „Fällt aus“ an jedem Programmpunkt setzen – der nächste Lauf plant danach neu. Regeln: Brocken-Gipfel nur bei Böen unter 60 km/h und ohne Eisregen, Wanderungen nur bei Böen unter 50 km/h und ohne Glätte, ab 60 % Regen Innenprogramm vorziehen. Lichterzauber (Fr–So, 18.–20.12.) immer mit einem Schierke-Tag kombiniert. Schloss (Mo) und Therme (Di) bleiben fest.</p>
+ <p class="note">Haken „Erledigt“ / „Fällt aus“ an jedem Programmpunkt setzen – rund eine Minute später plant die Automatik neu. Jeder Programmpunkt hat ein Wetter-Etikett: die Therme kommt auf den schlechtesten Tag, Höhle und Kloster auf den zweitschlechtesten, der Brocken auf den Tag mit der besten Gipfelsicht (Böen unter 60 km/h, kein Eisregen, wenig tiefe Wolken), die Wanderung auf das beste Draußen-Wetter (Böen unter 50 km/h, keine Glätte). Lichterzauber nur Fr–So (18.–20.12.), immer mit einem Schierke-Tag. Die Sterne zeigen, wie gut Programm und Tageswetter zusammenpassen. Details unten in „So plant die Automatik“.</p>
 </section>
 <section id="overview">
  <div class="eyebrow"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg> 17.–24. Dezember 2026 · 6 Kerntage · agile Planung · Update 14.12.2026</div>
@@ -244,7 +257,7 @@ footer p{margin:4px 0}
   <div class="btns"><a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kirchstra%C3%9Fe%208A%2C%20Wernigerode%2C%20Deutschland&amp;travelmode=driving" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-nav"/></svg><span>Route zur Unterkunft</span></a><a class="btn " href="https://www.google.com/maps/search/?api=1&amp;query=Kirchstra%C3%9Fe%208A%2C%20Wernigerode%2C%20Deutschland" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>Auf der Karte</span></a></div></div>
  </div>
  <h3><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>Die Empfehlung auf einen Blick</h3>
- <div class="daygrid"><a class="daycard" href="#d17"><svg class="i badge" aria-hidden="true"><use href="#i-home"/></svg><span class="dc-date">Do 17.12.</span><span class="dc-title">Ankommen in Wernigerode</span><span class=dc-note>Anreise · abends optional Altstadt</span></a><a class="daycard" href="#d18"><svg class="i badge" aria-hidden="true"><use href="#i-tree"/></svg><span class="dc-date">Fr 18.12.</span><span class="dc-title">Elend–Schierke und Lichterzauber</span><span><span class="stars" aria-label="4 von 5">★★★★☆</span></span></a><a class="daycard" href="#d19"><svg class="i badge" aria-hidden="true"><use href="#i-glass"/></svg><span class="dc-date">Sa 19.12.</span><span class="dc-title">Glasmanufaktur und Quedlinburg</span><span><span class="stars" aria-label="4 von 5">★★★★☆</span></span></a><a class="daycard" href="#d20"><svg class="i badge" aria-hidden="true"><use href="#i-train"/></svg><span class="dc-date">So 20.12.</span><span class="dc-title">Brockenbahn, Brockenhaus und Gipfel</span><span><span class="stars" aria-label="3 von 5">★★★☆☆</span> <small>bedingt</small></span></a><a class="daycard" href="#d21"><svg class="i badge" aria-hidden="true"><use href="#i-castle"/></svg><span class="dc-date">Mo 21.12.</span><span class="dc-title">Schloss, Holzkunst und Altstadt</span><span><span class="stars" aria-label="4 von 5">★★★★☆</span></span></a><a class="daycard" href="#d22"><svg class="i badge" aria-hidden="true"><use href="#i-spa"/></svg><span class="dc-date">Di 22.12.</span><span class="dc-title">Saunatag in Thale</span><span><span class="stars" aria-label="5 von 5">★★★★★</span></span></a><a class="daycard" href="#d23"><svg class="i badge" aria-hidden="true"><use href="#i-cave"/></svg><span class="dc-date">Mi 23.12.</span><span class="dc-title">Baumannshöhle und Kloster Michaelstein</span><span><span class="stars" aria-label="4 von 5">★★★★☆</span></span></a><a class="daycard" href="#d24"><svg class="i badge" aria-hidden="true"><use href="#i-suitcase"/></svg><span class="dc-date">Do 24.12.</span><span class="dc-title">Abreise</span><span class=dc-note>Heimreise</span></a></div>
+ <div class="daygrid"><a class="daycard" id="dc-2026-12-17" href="#d17"><svg class="i badge" aria-hidden="true"><use href="#i-home"/></svg><span class="dc-date">Do 17.12.</span><span class="dc-title">Ankommen in Wernigerode</span><span class=dc-note>Anreise · abends optional Altstadt</span></a><a class="daycard" id="dc-2026-12-18" href="#d18"><svg class="i badge" aria-hidden="true"><use href="#i-tree"/></svg><span class="dc-date">Fr 18.12.</span><span class="dc-title">Elend–Schierke und Lichterzauber</span><span><span class="stars" aria-label="4 von 5">★★★★☆</span></span></a><a class="daycard" id="dc-2026-12-19" href="#d19"><svg class="i badge" aria-hidden="true"><use href="#i-glass"/></svg><span class="dc-date">Sa 19.12.</span><span class="dc-title">Glasmanufaktur und Quedlinburg</span><span><span class="stars" aria-label="4 von 5">★★★★☆</span></span></a><a class="daycard" id="dc-2026-12-20" href="#d20"><svg class="i badge" aria-hidden="true"><use href="#i-train"/></svg><span class="dc-date">So 20.12.</span><span class="dc-title">Brockenbahn, Brockenhaus und Gipfel</span><span><span class="stars" aria-label="3 von 5">★★★☆☆</span> <small>bedingt</small></span></a><a class="daycard" id="dc-2026-12-21" href="#d21"><svg class="i badge" aria-hidden="true"><use href="#i-castle"/></svg><span class="dc-date">Mo 21.12.</span><span class="dc-title">Schloss, Holzkunst und Altstadt</span><span><span class="stars" aria-label="4 von 5">★★★★☆</span></span></a><a class="daycard" id="dc-2026-12-22" href="#d22"><svg class="i badge" aria-hidden="true"><use href="#i-spa"/></svg><span class="dc-date">Di 22.12.</span><span class="dc-title">Saunatag in Thale</span><span><span class="stars" aria-label="5 von 5">★★★★★</span></span></a><a class="daycard" id="dc-2026-12-23" href="#d23"><svg class="i badge" aria-hidden="true"><use href="#i-cave"/></svg><span class="dc-date">Mi 23.12.</span><span class="dc-title">Baumannshöhle und Kloster Michaelstein</span><span><span class="stars" aria-label="4 von 5">★★★★☆</span></span></a><a class="daycard" id="dc-2026-12-24" href="#d24"><svg class="i badge" aria-hidden="true"><use href="#i-suitcase"/></svg><span class="dc-date">Do 24.12.</span><span class="dc-title">Abreise</span><span class=dc-note>Heimreise</span></a></div>
  <p class="note">Skifahren gestrichen. Scores sind qualitative Planungsurteile, keine gemessenen Wahrscheinlichkeiten. Alle Uhrzeiten sind Vorschläge, keine Buchungen.</p>
  <h3><svg class="i" aria-hidden="true"><use href="#i-cloud"/></svg>Wetter und Entscheidungsregel</h3>
  <ul class="rules">
@@ -437,21 +450,23 @@ footer p{margin:4px 0}
   function n(x){return x==null?'–':Math.round(x);}
   function chip(label,w,warnB){if(!w)return '';
     var warn=w.boeen>=warnB;
-    return '<div class="wx-chip'+(warn?' warn':'')+'">'+svg(wIcon(w.code))+'<div><b>'+label+'</b> '+esc(wText(w.code))+
+    return '<div class="wx-chip'+(warn?' warn':'')+'">'+svg(wIcon(w.code))+'<div>'+(label?'<b>'+label+'</b> ':'')+esc(wText(w.code))+
       '<br>'+svg('thermo')+n(w.tmin)+'…'+n(w.tmax)+' °C <span class="gf">gefühlt '+n(w.gefuehlt_min)+'…'+n(w.gefuehlt_max)+' °C</span>'+
       '<br>'+svg('wind')+'Wind '+n(w.wind)+' · Böen '+n(w.boeen)+' km/h'+
       '<br>'+svg('rain1')+'Regen '+n(w.regen_prob)+' % · '+mm(w.regen_mm)+' mm'+(w.glaette?'<br><b>⚠ Glätte möglich</b>':'')+'</div></div>';}
   function mm(x){return x==null?'–':(Math.round(x*10)/10).toLocaleString('de-DE');}
   function wetterBlock(t){var w=t.wetter||{};var h='';
-    h+=chip('Tal',w.tal,50);
+    h+=chip('',w.tal,50);
     if(/brocken|schierke/.test(t.block||'')||t.lichterzauber) h+=chip('Schierke',w.schierke,50);
-    if(t.block==='brocken') h+=chip('Brocken',w.gipfel,60);
+    if(t.block==='brocken') h+=chip('Brockengipfel',w.gipfel,60);
     return '<div class="wx-row">'+h+'</div>';}
   var LAGE=null;
   function render(){
     var box=document.getElementById('lage-box');if(!box||!LAGE)return;
     var st=new Date(LAGE.stand),alt=(Date.now()-st)/36e5;
-    var h='<p class="stand">'+svg('clock')+'Stand '+st.toLocaleString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' Uhr · Quelle: '+esc(LAGE.quelle)+'</p>';
+    var h='<div class="stand-bar"><p class="stand">'+svg('clock')+'<span><b>Letzter Stand: '+st.toLocaleString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' Uhr</b><br><small>zuletzt abgerufen '+new Date(lastFetch||Date.now()).toLocaleTimeString('de-DE')+' · aktualisiert sich automatisch</small></span></p>'+
+      '<button type="button" class="btn primary" id="refresh">'+svg('clock')+'Jetzt aktualisieren</button></div>'+
+      '<p class="stand quelle">Quelle: '+esc(LAGE.quelle)+'</p>';
     var _d=new Date(),heute=_d.getFullYear()+'-'+String(_d.getMonth()+1).padStart(2,'0')+'-'+String(_d.getDate()).padStart(2,'0');
     if(alt>14&&heute>='2026-12-17'&&heute<='2026-12-24')h+='<p class="tip warn">'+svg('alert')+'<span>Automatik-Stand ist älter als 14 Stunden – Wetter bitte selbst prüfen.</span></p>';
     if(LAGE.nicht_eingeplant&&LAGE.nicht_eingeplant.length)h+='<p class="tip">'+svg('info')+'<span><b>Derzeit ohne Termin:</b> '+esc(LAGE.nicht_eingeplant.join(', '))+'</span></p>';
@@ -461,12 +476,28 @@ footer p{margin:4px 0}
       h+='<article class="'+cls+'"><div class="ld-head"><span class="ld-date">'+esc(t.name)+'</span>'+
         (t.verschoben?'<span class="badge-m">verschoben von '+esc(t.urspruenglich)+'</span>':'')+
         (t.vergangen?'<span class="badge-p">vorbei</span>':'')+'</div>'+
+        (t.etikett?'<span class="ld-tag" title="'+esc(t.regel||'')+'">'+svg(t.symbol||'info')+esc(t.etikett)+'</span>'+(t.sterne&&!t.vergangen?' <span class="ld-stars" title="Passung zum Wetter des Tages">'+'★★★★★'.slice(0,t.sterne)+'☆☆☆☆☆'.slice(0,5-t.sterne)+'</span>':''):'')+
         '<a class="ld-title" href="#'+esc(t.section)+'">'+esc(t.titel)+(t.lichterzauber?' <span class="lz">'+svg('sparkle')+' + Lichterzauber ab 17 Uhr</span>':'')+'</a>'+
         wetterBlock(t)+
+        (t.warum&&!t.vergangen&&!t.grund?'<p class="ld-note why">'+svg('check')+esc(t.warum)+'</p>':'')+
         (t.grund?'<p class="ld-note">'+svg('info')+esc(t.grund)+'</p>':'')+
         ((t.notizen||[]).map(function(x){return '<p class="ld-note">'+svg('alert')+esc(x)+'</p>';}).join(''))+
         (t.reserve_tipp?'<p class="ld-note">'+svg('star')+esc(t.reserve_tipp)+'</p>':'')+'</article>';});
-    h+='</div>';box.innerHTML=h;
+    h+='</div>';
+    if(LAGE.etiketten)h+='<details class="regeln"><summary>'+svg('info')+'So plant die Automatik – Etiketten je Programmpunkt</summary><ul>'+
+      LAGE.etiketten.map(function(e){return '<li><span class="ld-tag">'+svg(e.symbol)+esc(e.etikett)+'</span><b>'+esc(e.titel)+'</b><br>'+esc(e.regel)+'</li>';}).join('')+
+      '<li><span class="ld-tag">'+svg('sparkle')+'Lichterzauber</span><b>Schierke ab 17 Uhr</b><br>Nur Fr–So (18.–20.12.), immer am Wander- oder Brocken-Tag</li></ul></details>';
+    box.innerHTML=h;
+    var rb=document.getElementById('refresh');if(rb)rb.onclick=function(){refresh(true);};
+    // Sterne = Passung Programm ↔ Wetter des Tages; Übersichtskarten folgen dem aktuellen Plan
+    function st5(k){return '<span class="stars" aria-label="'+k+' von 5">'+'★★★★★'.slice(0,k)+'☆☆☆☆☆'.slice(0,5-k)+'</span>';}
+    LAGE.tage.forEach(function(t){
+      var dc=document.getElementById('dc-'+t.datum);
+      if(dc&&t.block){dc.setAttribute('href','#'+t.section);var ti=dc.querySelector('.dc-title');if(ti)ti.textContent=t.titel;
+        var sp=dc.querySelector('.dc-title').nextElementSibling;if(sp&&t.sterne)sp.innerHTML=st5(t.sterne)+' <small>Wetter-Passung</small>';}
+      if(t.block&&t.sterne&&!t.vergangen){var sec=document.getElementById(t.section),m=sec&&sec.querySelector('.meta');
+        if(m){var s0=m.querySelector('.stars'),sc=m.querySelector('.score');if(s0)s0.outerHTML=st5(t.sterne);if(sc)sc.textContent=t.sterne+'/5 Wetter-Passung am '+t.name;}}
+    });
     // Tagesabschnitte: aktueller Termin
     document.querySelectorAll('.live').forEach(function(el){
       var sec=el.getAttribute('data-section');var t=LAGE.tage.filter(function(x){return x.section===sec;})[0];
@@ -476,15 +507,20 @@ footer p{margin:4px 0}
       if(sec==='d18'||sec==='d20'){s+=lz?'<p class="live-badge">'+svg('sparkle')+'Lichterzauber: <b>'+esc(lz.name)+'</b>, ab 17 Uhr</p>':'';}
       el.innerHTML=s+wetterBlock(t);});
   }
-  var lastStand=null,pending=0;
+  var lastStand=null,pending=0,lastFetch=0,lastKick=0;
   function loadLage(){return fetch('lage.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
-    if(!j)return;var neu=(lastStand&&j.stand!==lastStand);lastStand=j.stand;LAGE=j;render();
+    if(!j)return;lastFetch=Date.now();var neu=(lastStand&&j.stand!==lastStand);lastStand=j.stand;LAGE=j;render();
     if(neu){pending=0;toast('Plan neu berechnet ('+new Date(j.stand).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr)');}
     else if(pending&&Date.now()-pending<6*60e3){var b=document.getElementById('lage-box');if(b&&!b.querySelector('.sync'))b.insertAdjacentHTML('afterbegin','<p class="tip sync">'+svg('clock')+'<span>Neuplanung läuft – die Seite aktualisiert sich gleich von selbst.</span></p>');}
   }).catch(function(){});}
   function toast(t){var el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';document.body.appendChild(el);}
     el.textContent=t;el.className='show';clearTimeout(el._t);el._t=setTimeout(function(){el.className='';},4000);}
   loadLage();
+  window.refresh=function(manuell){
+    load();loadLage();
+    if(manuell&&window.HARZ&&Date.now()-lastKick>120000){lastKick=Date.now();pending=Date.now();
+      fetch(window.HARZ.haken+'neuplanung.done',{method:'PUT',body:String(Date.now())}).then(function(){toast('Neuplanung mit frischem Wetter angestoßen – ca. 1 Minute');}).catch(function(){toast('Aktualisiert');});}
+    else if(manuell)toast('Aktualisiert');};
   // Haken
   var state={};
   function paint(){document.querySelectorAll('.haken').forEach(function(h){var id=h.getAttribute('data-item');
