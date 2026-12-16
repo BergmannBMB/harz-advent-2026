@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T20:20+01:00",
+ "stand": "2026-12-16T20:21+01:00",
  "planung_ab": "2026-12-17",
  "tage": [
   {
@@ -224,6 +224,7 @@
    "verschoben": false,
    "urspruenglich": "So 20.12.",
    "grund": null,
+   "lichterzauber": true,
    "reserve_tipp": "Gutes Draußen-Wetter – Reserve: Ilsetal Ilsenburg, Sandsteinhöhlen Blankenburg, Panoramaweg Schierke"
   },
   {
@@ -458,9 +459,7 @@
   "2026-12-23": "schierke_wandern"
  },
  "nicht_eingeplant": [],
- "status": {
-  "lichterzauber": "done"
- },
+ "status": {},
  "regeln": {
   "gipfel_boeen": 60,
   "wandern_boeen": 50,
