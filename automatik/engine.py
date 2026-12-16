@@ -87,10 +87,18 @@ def tageswetter(roh: dict) -> dict:
             glaette = any((hz["temperature_2m"][i] is not None and hz["temperature_2m"][i] <= 1.0 and
                            (hz["precipitation"][i] or 0) > 0.1) or hz["weather_code"][i] in EISCODES for i in fr)
             eis = any(hz["weather_code"][i] in EISCODES for i in fr)
+            codes = [hz["weather_code"][i] for i in idx if hz["weather_code"][i] is not None]
+            mm_tag = sum(g("precipitation"))
+            if mm_tag < 0.2:  # tagsüber praktisch trocken: häufigste Bewölkungsstufe
+                trocken = [c for c in codes if c <= 48] or [3]
+                code_tag = max(set(trocken), key=trocken.count)
+            else:             # tagsüber Niederschlag: kräftigste Stunde
+                code_tag = max(codes)
             res[tag][ort] = dict(
-                code=dl["weather_code"][di], tmax=dl["temperature_2m_max"][di], tmin=dl["temperature_2m_min"][di],
+                code=code_tag, code_ganztag=dl["weather_code"][di], tmax=dl["temperature_2m_max"][di], tmin=dl["temperature_2m_min"][di],
                 gefuehlt_max=dl["apparent_temperature_max"][di], gefuehlt_min=dl["apparent_temperature_min"][di],
                 regen_prob=max(g("precipitation_probability") or [0]), regen_mm=dl["precipitation_sum"][di],
+                regen_mm_tag=round(sum(g("precipitation")), 1),
                 wind=round(max(g("wind_speed_10m") or [0])), boeen=round(max(g("wind_gusts_10m") or [0])),
                 wolken_tief=round(sum(g("cloud_cover_low")) / max(len(g("cloud_cover_low")), 1)),
                 glaette=glaette, eis=eis)
