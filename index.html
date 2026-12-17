@@ -464,9 +464,24 @@ details.regeln li .ld-tag{margin-right:6px}
     return '<div class="wx-chip'+(warn?' warn':'')+'">'+svg(wIcon(w.code))+'<div>'+(label?'<b>'+label+'</b> ':'')+esc(wText(w.code))+
       '<br>'+svg('thermo')+n(w.tmin)+'…'+n(w.tmax)+' °C <span class="gf">gefühlt '+n(w.gefuehlt_min)+'…'+n(w.gefuehlt_max)+' °C</span>'+
       '<br>'+svg('wind')+'Wind '+n(w.wind)+' · Böen '+n(w.boeen)+' km/h'+
-      '<br>'+svg('rain1')+'Regen '+n(w.regen_prob)+' % · '+mm(w.regen_mm)+' mm'+
+      '<br>'+nied(w)+
       (w.fernsicht_h!=null&&label==='Brockengipfel'?'<br>'+svg('mountain')+'Fernsicht '+w.fernsicht_h+' h · Sonne '+mm((w.sonne_min||0)/60)+' h':'')+(w.glaette?'<br><b>⚠ Glätte möglich</b>':'')+'</div></div>';}
   function mm(x){return x==null?'–':(Math.round(x*10)/10).toLocaleString('de-DE');}
+  /* Niederschlag in Relation: Wahrscheinlichkeit UND Menge zusammen lesen (Marc 17.12.) */
+  function niedStufe(p,m){p=p||0;m=m||0;
+    if(m<0.2&&p<30) return 0;           // trocken
+    if(m<1&&p<50) return 1;             // höchstens ein paar Tropfen
+    if(m<3&&p<70) return 2;             // etwas Regen möglich
+    return m>=8?4:3;}                   // wahrscheinlich / viel
+  function nied(w){var schnee=(w.schnee_mm||0)>(w.regen_fl_mm||0), st=niedStufe(w.regen_prob,w.regen_mm);
+    var t=[ 'trocken',
+            schnee?'kaum Schnee – höchstens ein paar Flocken':'kaum Regen – höchstens ein paar Tropfen',
+            schnee?'etwas Schnee möglich':'etwas Regen möglich',
+            schnee?'Schneefall wahrscheinlich':'Regen wahrscheinlich',
+            schnee?'viel Schnee':'viel Regen'][st];
+    var ic=st===0?'cloud':schnee?'snow1':(st>=3?'rain2':'drizzle');
+    var zahl=st===0?' <span class="gf">(Risiko '+n(w.regen_prob)+' %)</span>':' <span class="gf">('+n(w.regen_prob)+' % · '+mm(w.regen_mm)+' mm)</span>';
+    return svg(ic)+(st>=3?'<b>'+t+'</b>':t)+zahl;}
   function wetterBlock(t){var w=t.wetter||{};var h='';
     h+=chip('',w.tal,50);
     if(/brocken|schierke/.test(t.block||'')||t.lichterzauber) h+=chip('Schierke',w.schierke,50);
@@ -499,7 +514,7 @@ details.regeln li .ld-tag{margin-right:6px}
         '<a class="ld-title" href="#'+esc(t.section)+'">'+esc(t.titel)+(t.lichterzauber?' <span class="lz">'+svg('sparkle')+' + Lichterzauber ab 17 Uhr</span>':'')+'</a>'+
         ((t.wetter&&t.wetter.warnungen&&t.wetter.warnungen.length&&!t.vergangen)?'<p class="ld-note dwd">'+svg('alert')+'Amtliche DWD-Warnung: '+esc(t.wetter.warnungen.join(', '))+'</p>':'')+
         wetterBlock(t)+
-        (t.lz_abend&&!t.vergangen?'<p class="ld-note lzab">'+svg('sparkle')+'Lichterzauber-Abend Schierke (17–20 Uhr): '+n(t.lz_abend.tmin)+' °C · Regen '+n(t.lz_abend.regen_prob)+' % · Böen '+n(t.lz_abend.boeen)+' km/h'+(t.lz_abend.glaette?' · <b>Glätte möglich</b>':'')+'</p>':'')+
+        (t.lz_abend&&!t.vergangen?'<p class="ld-note lzab">'+svg('sparkle')+'Lichterzauber-Abend Schierke (17–20 Uhr): '+n(t.lz_abend.tmin)+' °C · '+['trocken','kaum Regen','etwas Regen möglich','Regen wahrscheinlich','viel Regen'][niedStufe(t.lz_abend.regen_prob,t.lz_abend.regen_mm)]+' · Böen '+n(t.lz_abend.boeen)+' km/h'+(t.lz_abend.glaette?' · <b>Glätte möglich</b>':'')+'</p>':'')+
         (t.warum&&!t.vergangen&&!t.grund?'<p class="ld-note why">'+svg('check')+esc(t.warum)+'</p>':'')+
         (t.grund?'<p class="ld-note">'+svg('info')+esc(t.grund)+'</p>':'')+
         ((t.notizen||[]).map(function(x){return '<p class="ld-note">'+svg('alert')+esc(x)+'</p>';}).join(''))+

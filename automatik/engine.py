@@ -206,6 +206,10 @@ def tageswetter(roh: dict, dwd: dict | None = None, warn: list | None = None) ->
                                       boeen=round(max(r.get("wind_gust_speed") or 0 for r in ha)),
                                       tmin=min(r.get("temperature") if r.get("temperature") is not None else 0 for r in ha),
                                       glaette=any((r.get("temperature") or 9) <= 1.0 and (r.get("precipitation") or 0) > 0.1 for r in ha))
+                if w["code"] > 48 and w["regen_mm"] < 0.2:
+                    # DWD: tagsüber trocken -> kein Regen-/Schneesymbol aus dem Gittermodell (Marc 17.12.)
+                    wk = w.get("wolken", 100)
+                    w["code"] = 1 if wk < 25 else 2 if wk < 65 else 3
                 if w["code"] <= 3 and w.get("nebel_h", 0) >= 4:
                     w["code"] = 45
                 w["quelle"] = "DWD"

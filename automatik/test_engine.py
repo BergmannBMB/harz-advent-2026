@@ -103,4 +103,15 @@ w = wetter(); w['2026-12-23']['schierke']['glaette_fahrt'] = True
 r = E.lauf(J('2026-12-16T20:00'), w, {}, None); d = [x for x in r['tage'] if x.get('block') == 'hoehle'][0]
 if d['datum'] == '2026-12-23': assert any('Anfahrt' in n for n in d['notizen']), d
 ok += 1
-print('Tests grün:', ok, 'von 22')
+# 23 Modell meldet Niesel (Code 61, 0,3 mm), DWD sagt tagsüber 0,0 mm -> kein Regensymbol (Marc 17.12.)
+tag = E.TAGE[2]; hrs = [f"{tag}T{h:02d}:00" for h in range(24)]
+hz = {k: [0.0]*24 for k in ('temperature_2m','precipitation','snowfall','precipitation_probability','wind_gusts_10m','rain','showers',
+      'apparent_temperature','wind_speed_10m','cloud_cover_low','visibility','snow_depth')}
+hz.update(time=hrs, weather_code=[3]*24, temperature_2m=[4.0]*24, visibility=[20000.0]*24)
+hz['weather_code'][11] = 61; hz['precipitation'][11] = 0.3; hz['rain'][11] = 0.3; hz['precipitation_probability'] = [16]*24
+roh = {'tal': {'hourly': hz, 'daily': {}}}
+dwd = {'tal': [dict(timestamp=f"{tag}T{h:02d}:00:00+01:00", temperature=4.0, precipitation=0.0, precipitation_probability=16,
+                    wind_speed=10, wind_gust_speed=20, cloud_cover=80, visibility=20000, sunshine=0) for h in range(24)]}
+w = E.tageswetter(roh)[tag]['tal']; assert w['code'] == 61, w            # ohne DWD: Modell sieht Niesel
+w = E.tageswetter(roh, dwd)[tag]['tal']; assert w['code'] == 3 and w['regen_mm'] == 0.0, w; ok += 1
+print('Tests grün:', ok, 'von 23')
