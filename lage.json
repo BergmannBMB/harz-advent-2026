@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-22T18:08+01:00",
+ "stand": "2026-12-22T18:09+01:00",
  "planung_ab": "2026-12-23",
  "tage": [
   {
@@ -959,6 +959,7 @@
   "wanderung": "done",
   "brockenhaus": "done",
   "brocken": "done",
+  "hoehle": "skip",
   "therme": "done",
   "lichterzauber": "skip",
   "tetzner": "skip"
